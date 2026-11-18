@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="t" format="2">
-  <advance width="480"/>
+  <advance width="594"/>
   <unicode hex="0074"/>
-  <anchor x="217" y="0" name="bottom"/>
-  <anchor x="217" y="800" name="top"/>
+  <anchor x="274" y="0" name="bottom"/>
+  <anchor x="274" y="800" name="top"/>
   <outline>
     <component base="T"/>
   </outline>

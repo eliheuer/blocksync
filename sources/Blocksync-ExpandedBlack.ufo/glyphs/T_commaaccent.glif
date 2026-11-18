@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Tcommaaccent" format="2">
-  <advance width="480"/>
+  <advance width="594"/>
   <unicode hex="021A"/>
-  <anchor x="217" y="0" name="bottom"/>
-  <anchor x="217" y="800" name="top"/>
+  <anchor x="274" y="0" name="bottom"/>
+  <anchor x="274" y="800" name="top"/>
   <outline>
     <component base="T"/>
-    <component base="commaaccentcomb.case" xOffset="-126" yOffset="1"/>
+    <component base="commaaccentcomb.case" xOffset="-69" yOffset="1"/>
   </outline>
   <lib>
     <dict>

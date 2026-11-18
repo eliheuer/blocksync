@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Tcaron" format="2">
-  <advance width="480"/>
+  <advance width="594"/>
   <unicode hex="0164"/>
-  <anchor x="217" y="0" name="bottom"/>
-  <anchor x="217" y="994" name="top"/>
+  <anchor x="274" y="0" name="bottom"/>
+  <anchor x="274" y="994" name="top"/>
   <outline>
     <component base="T"/>
-    <component base="caroncomb.case" xOffset="68"/>
+    <component base="caroncomb.case" xOffset="125"/>
   </outline>
   <lib>
     <dict>

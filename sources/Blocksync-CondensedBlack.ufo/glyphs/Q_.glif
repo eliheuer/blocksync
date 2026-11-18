@@ -37,20 +37,20 @@
 			<point x="103" y="-11"/>
 		</contour>
 		<contour>
-			<point x="269" y="160" type="curve"/>
-			<point x="257" y="160"/>
-			<point x="251" y="171"/>
-			<point x="251" y="183" type="curve"/>
-			<point x="251" y="617" type="line"/>
-			<point x="251" y="629"/>
-			<point x="257" y="640"/>
-			<point x="269" y="640" type="curve"/>
-			<point x="280" y="640"/>
-			<point x="286" y="629"/>
-			<point x="286" y="617" type="curve"/>
-			<point x="286" y="183" type="line"/>
-			<point x="286" y="171"/>
-			<point x="280" y="160"/>
+			<point x="269.414" y="160" type="curve"/>
+			<point x="247.471" y="160"/>
+			<point x="236.5" y="171"/>
+			<point x="236.5" y="183" type="curve"/>
+			<point x="236.5" y="617" type="line"/>
+			<point x="236.5" y="629"/>
+			<point x="247.471" y="640"/>
+			<point x="269.414" y="640" type="curve"/>
+			<point x="289.529" y="640"/>
+			<point x="300.5" y="629"/>
+			<point x="300.5" y="617" type="curve"/>
+			<point x="300.5" y="183" type="line"/>
+			<point x="300.5" y="171"/>
+			<point x="289.529" y="160"/>
 		</contour>
 	</outline>
 	<lib>

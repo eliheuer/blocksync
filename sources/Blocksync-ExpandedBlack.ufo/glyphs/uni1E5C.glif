@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni1E5C" format="2">
-  <advance width="549" />
+  <advance width="663" />
   <unicode hex="1E5C" />
-  <anchor x="274" y="0" name="bottom" />
-  <anchor x="274" y="800" name="top" />
+  <anchor x="331" y="0" name="bottom" />
+  <anchor x="331" y="800" name="top" />
   <outline>
     <component base="uni1E5A" />
-    <component base="macroncomb.case" xOffset="128" />
+    <component base="macroncomb.case" xOffset="185" />
   </outline>
   <lib>
     <dict>

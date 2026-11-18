@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="rcaron" format="2">
-  <advance width="549"/>
+  <advance width="663"/>
   <unicode hex="0159"/>
-  <anchor x="274" y="0" name="bottom"/>
-  <anchor x="274" y="994" name="top"/>
+  <anchor x="331" y="0" name="bottom"/>
+  <anchor x="331" y="994" name="top"/>
   <outline>
     <component base="r"/>
-    <component base="caroncomb" xOffset="125"/>
+    <component base="caroncomb" xOffset="182"/>
   </outline>
   <lib>
     <dict>

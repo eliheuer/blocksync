@@ -56,22 +56,22 @@
 			<point x="29" y="0"/>
 		</contour>
 		<contour>
-			<point x="279" y="457" type="line"/>
-			<point x="267" y="457"/>
-			<point x="263" y="465"/>
-			<point x="263" y="480" type="curve"/>
-			<point x="263" y="606" type="line"/>
-			<point x="263" y="621"/>
-			<point x="267" y="629"/>
-			<point x="279" y="629" type="curve"/>
-			<point x="281" y="629" type="line"/>
-			<point x="293" y="629"/>
-			<point x="297" y="621"/>
-			<point x="297" y="606" type="curve"/>
-			<point x="297" y="480" type="line"/>
-			<point x="297" y="465"/>
-			<point x="293" y="457"/>
-			<point x="281" y="457" type="curve"/>
+			<point x="278.118" y="457" type="line"/>
+			<point x="255.529" y="457"/>
+			<point x="248" y="465"/>
+			<point x="248" y="480" type="curve"/>
+			<point x="248" y="606" type="line"/>
+			<point x="248" y="621"/>
+			<point x="255.529" y="629"/>
+			<point x="278.118" y="629" type="curve"/>
+			<point x="281.882" y="629" type="line"/>
+			<point x="304.471" y="629"/>
+			<point x="312" y="621"/>
+			<point x="312" y="606" type="curve"/>
+			<point x="312" y="480" type="line"/>
+			<point x="312" y="465"/>
+			<point x="304.471" y="457"/>
+			<point x="281.882" y="457" type="curve"/>
 		</contour>
 	</outline>
 	<lib>
