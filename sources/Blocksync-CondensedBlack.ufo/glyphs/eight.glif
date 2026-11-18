@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <glyph name="eight" format="2">
 	<advance width="539"/>
   <unicode hex="0038"/>
@@ -46,36 +46,36 @@
 			<point x="110" y="-11"/>
 		</contour>
 		<contour>
-			<point x="270" y="514" type="curve"/>
-			<point x="235" y="514"/>
-			<point x="224" y="537"/>
-			<point x="224" y="572" type="curve"/>
-			<point x="224" y="583" type="line"/>
-			<point x="224" y="617"/>
-			<point x="235" y="640"/>
-			<point x="270" y="640" type="curve"/>
-			<point x="304" y="640"/>
-			<point x="315" y="617"/>
-			<point x="315" y="583" type="curve"/>
-			<point x="315" y="572" type="line"/>
-			<point x="315" y="537"/>
-			<point x="304" y="514"/>
+			<point x="270" y="525" type="curve"/>
+			<point x="239" y="525"/>
+			<point x="237" y="547"/>
+			<point x="237" y="578" type="curve"/>
+			<point x="237" y="566" type="line"/>
+			<point x="237" y="597"/>
+			<point x="239" y="618"/>
+			<point x="270" y="618" type="curve"/>
+			<point x="300" y="618"/>
+			<point x="302" y="597"/>
+			<point x="302" y="566" type="curve"/>
+			<point x="302" y="578" type="line"/>
+			<point x="302" y="547"/>
+			<point x="300" y="525"/>
 		</contour>
 		<contour>
-			<point x="270" y="160" type="curve"/>
-			<point x="235" y="160"/>
-			<point x="224" y="183"/>
-			<point x="224" y="217" type="curve"/>
-			<point x="224" y="286" type="line"/>
-			<point x="224" y="320"/>
-			<point x="235" y="343"/>
-			<point x="270" y="343" type="curve"/>
-			<point x="304" y="343"/>
-			<point x="315" y="320"/>
-			<point x="315" y="286" type="curve"/>
-			<point x="315" y="217" type="line"/>
-			<point x="315" y="183"/>
-			<point x="304" y="160"/>
+			<point x="271" y="182" type="curve"/>
+			<point x="237" y="182"/>
+			<point x="238" y="199"/>
+			<point x="238" y="224" type="curve"/>
+			<point x="238" y="289" type="line"/>
+			<point x="238" y="314"/>
+			<point x="237" y="332"/>
+			<point x="271" y="332" type="curve"/>
+			<point x="302" y="332"/>
+			<point x="301" y="314"/>
+			<point x="301" y="289" type="curve"/>
+			<point x="301" y="224" type="line"/>
+			<point x="301" y="199"/>
+			<point x="302" y="182"/>
 		</contour>
 	</outline>
 	<lib>
