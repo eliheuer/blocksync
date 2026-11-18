@@ -9,13 +9,13 @@
       <key>public.kern2.S</key>
       <real>-22.86</real>
       <key>public.kern2.T</key>
-      <real>-108.585</real>
+      <real>-74.295</real>
       <key>public.kern2.U</key>
       <real>-22.86</real>
       <key>public.kern2.V</key>
       <real>-91.44</real>
       <key>public.kern2.W</key>
-      <real>-91.44</real>
+      <real>-62.865</real>
       <key>public.kern2.Y</key>
       <real>-102.87</real>
     </dict>
@@ -41,7 +41,7 @@
     <key>public.kern1.L</key>
     <dict>
       <key>public.kern2.O</key>
-      <real>-22.86</real>
+      <real>-11.43</real>
       <key>public.kern2.T</key>
       <real>-114.3</real>
       <key>public.kern2.Y</key>
@@ -50,7 +50,7 @@
     <key>public.kern1.O</key>
     <dict>
       <key>public.kern2.A</key>
-      <real>-45.72</real>
+      <real>-34.29</real>
       <key>public.kern2.V</key>
       <real>-22.86</real>
       <key>public.kern2.W</key>
@@ -70,7 +70,7 @@
     <key>public.kern1.R</key>
     <dict>
       <key>public.kern2.T</key>
-      <real>-34.29</real>
+      <real>-22.86</real>
       <key>public.kern2.Y</key>
       <real>-68.58</real>
     </dict>
@@ -82,9 +82,9 @@
     <key>public.kern1.T</key>
     <dict>
       <key>public.kern2.A</key>
-      <real>-114.3</real>
+      <real>-74.295</real>
       <key>public.kern2.O</key>
-      <real>-22.86</real>
+      <real>-11.43</real>
       <key>public.kern2.period</key>
       <real>-114.3</real>
     </dict>
@@ -103,7 +103,7 @@
     <key>public.kern1.W</key>
     <dict>
       <key>public.kern2.A</key>
-      <real>-91.44</real>
+      <real>-62.865</real>
     </dict>
     <key>public.kern1.Y</key>
     <dict>
