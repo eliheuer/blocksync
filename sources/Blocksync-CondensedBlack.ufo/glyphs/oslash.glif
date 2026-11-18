@@ -1,14 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <glyph name="oslash" format="2">
-	<advance width="542"/>
+  <advance width="560"/>
   <unicode hex="00F8"/>
-	<outline>
-		<component base="Oslash"/>
-	</outline>
-	<lib>
-		<dict>
-			<key>public.markColor</key>
-			<string>1,0.6,0.2,1</string>
-		</dict>
-	</lib>
+  <anchor name="top" x="274" y="800"/>
+  <outline>
+    <component base="Oslash"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>1,0.6,0.2,1</string>
+    </dict>
+  </lib>
 </glyph>
