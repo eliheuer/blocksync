@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="gstroke" format="2">
-  <advance width="537" />
+  <advance width="615" />
   <unicode hex="01E5" />
   <anchor x="272" y="0" name="bottom" />
   <anchor x="278" y="800" name="top" />
   <outline>
     <component base="g" />
-    <component base="hyphen" xOffset="97" />
+    <component base="hyphen" xScale="1.0707" yScale="0.614" xOffset="255.3737" yOffset="-42.114"/>
   </outline>
   <lib>
     <dict>
