@@ -6,4 +6,10 @@
     <component base="S" xScale="0.62" yScale="0.62" xOffset="140.88" yOffset="300" />
     <component base="S" xScale="0.62" yScale="-0.62" xOffset="545.12" yOffset="484" />
   </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>1,0.6,0.2,1</string>
+    </dict>
+  </lib>
 </glyph>

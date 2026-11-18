@@ -9,4 +9,10 @@
     <component base="minus" xScale="0.34" yScale="0.32" xOffset="70" yOffset="110" />
     <component base="minus" xScale="0.34" yScale="0.32" xOffset="414.04" yOffset="110" />
   </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>1,0.6,0.2,1</string>
+    </dict>
+  </lib>
 </glyph>

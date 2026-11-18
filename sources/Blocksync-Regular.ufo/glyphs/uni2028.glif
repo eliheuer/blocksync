@@ -3,4 +3,10 @@
   <advance width="154.5" />
   <unicode hex="2028" />
   <outline />
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>1,0.6,0.2,1</string>
+    </dict>
+  </lib>
 </glyph>

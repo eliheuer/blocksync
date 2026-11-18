@@ -25,7 +25,7 @@ Blocksync is a block-like Latin display face by Eli Heuer. The archived Knowledg
 
 ## Grades
 
-Both existing green swatches are protected. This mapping preserves the historical colors. A component's green mark alone does not approve the drawings it uses. Treat unmarked glyphs and every component donor as read-only until the designer assigns an appropriate task. The existing blue swatches retain their original values. A new agent draft uses purple.
+Eli reset all seven masters and their auxiliary glyph layers to orange for the local drawing pass. All glyphs and donors are open for drawing on this branch. Keep the orange grade during development, scope each edit to its assignment, and proof the users of any changed component. Only Eli promotes work to green. The mapping below also recognizes the colors used by historical revisions.
 
 ```toml
 [colors.green]

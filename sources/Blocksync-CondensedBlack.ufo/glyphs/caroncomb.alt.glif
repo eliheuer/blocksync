@@ -8,7 +8,7 @@
   <lib>
     <dict>
       <key>public.markColor</key>
-      <string>0.67,0.95,0.38,1</string>
+      <string>1,0.6,0.2,1</string>
     </dict>
   </lib>
   <anchor x="137" y="800" name="_top" />

@@ -7,4 +7,10 @@
     <component base="fraction" xScale="0.82" yScale="0.82" xOffset="62" yOffset="66" />
     <component base="two" xScale="0.42" yScale="0.42" xOffset="387.08" yOffset="10" />
   </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>1,0.6,0.2,1</string>
+    </dict>
+  </lib>
 </glyph>

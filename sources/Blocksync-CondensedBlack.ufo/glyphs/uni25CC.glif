@@ -14,4 +14,10 @@
   </outline>
   <anchor x="343" y="800" name="top" />
   <anchor x="343" y="0" name="bottom" />
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>1,0.6,0.2,1</string>
+    </dict>
+  </lib>
 </glyph>

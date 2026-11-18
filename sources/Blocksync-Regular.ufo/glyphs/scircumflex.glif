@@ -8,4 +8,10 @@
   </outline>
   <anchor x="293.0" y="0.0" name="bottom" />
   <anchor x="300.0" y="800.0" name="top" />
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>1,0.6,0.2,1</string>
+    </dict>
+  </lib>
 </glyph>

@@ -33,7 +33,7 @@
   <lib>
     <dict>
       <key>public.markColor</key>
-      <string>1,0.867,0.2,1</string>
+      <string>1,0.6,0.2,1</string>
     </dict>
   </lib>
   <anchor x="174.5" y="800" name="top" />

@@ -7,4 +7,10 @@
     <component base="circumflexcomb" xOffset="171" />
   </outline>
   <anchor x="320" y="800" name="top" />
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>1,0.6,0.2,1</string>
+    </dict>
+  </lib>
 </glyph>
