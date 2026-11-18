@@ -2,8 +2,39 @@
 <glyph name="longs" format="2">
   <advance width="491.5" />
   <unicode hex="017F" />
+  <anchor x="245.75" y="800" name="top" />
   <outline>
-    <component base="f" />
+    <contour>
+      <point x="107.9" y="0" type="line" />
+      <point x="132.82" y="0" />
+      <point x="143.5" y="10" />
+      <point x="143.5" y="43" type="curve" smooth="yes" />
+      <point x="143.5" y="525" type="line" />
+      <point x="143.5" y="636" />
+      <point x="172.43" y="695" />
+      <point x="315.97" y="695" type="curve" smooth="yes" />
+      <point x="363.14" y="695" />
+      <point x="374.71" y="663" />
+      <point x="381.38" y="609" type="curve" smooth="yes" />
+      <point x="384.94" y="580" />
+      <point x="392.06" y="571" />
+      <point x="414.76" y="571" type="curve" smooth="yes" />
+      <point x="441.02" y="571" type="line" />
+      <point x="462.82" y="571" />
+      <point x="473.5" y="584" />
+      <point x="473.5" y="618" type="curve" smooth="yes" />
+      <point x="473.5" y="675" type="line" />
+      <point x="473.5" y="757" />
+      <point x="432.56" y="806" />
+      <point x="332.88" y="806" type="curve" smooth="yes" />
+      <point x="135.3" y="806" />
+      <point x="28.5" y="725" />
+      <point x="28.5" y="525" type="curve" smooth="yes" />
+      <point x="28.5" y="43" type="line" />
+      <point x="28.5" y="12" />
+      <point x="38.73" y="0" />
+      <point x="66.33" y="0" type="curve" smooth="yes" />
+    </contour>
   </outline>
   <lib>
     <dict>

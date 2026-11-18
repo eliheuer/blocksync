@@ -2,9 +2,64 @@
 <glyph name="Ezh" format="2">
   <advance width="531.5" />
   <unicode hex="01B7" />
-  <anchor x="257.0" y="800.0" name="top" />
+  <anchor x="257.25" y="800.0" name="top" />
   <outline>
-    <component base="Z" />
+    <contour>
+      <point x="55.75" y="800" type="line" smooth="yes" />
+      <point x="22.7" y="800" />
+      <point x="11" y="788" />
+      <point x="11" y="754" type="curve" />
+      <point x="11" y="734" type="line" smooth="yes" />
+      <point x="11" y="700" />
+      <point x="23.2" y="688" />
+      <point x="56.77" y="688" type="curve" />
+      <point x="326.78" y="688" type="line" smooth="yes" />
+      <point x="345.59" y="688" />
+      <point x="347.12" y="674" />
+      <point x="335.42" y="663" type="curve" />
+      <point x="140.67" y="484" type="line" smooth="yes" />
+      <point x="122.87" y="462" />
+      <point x="113.72" y="450" />
+      <point x="113.72" y="425" type="curve" />
+      <point x="113.72" y="403" type="line" smooth="yes" />
+      <point x="113.72" y="374" />
+      <point x="125.41" y="361" />
+      <point x="149.82" y="361" type="curve" />
+      <point x="259.66" y="361" type="line" smooth="yes" />
+      <point x="373.56" y="361" />
+      <point x="402.55" y="322" />
+      <point x="402.55" y="249" type="curve" smooth="yes" />
+      <point x="402.55" y="169" />
+      <point x="367.97" y="103" />
+      <point x="264.74" y="103" type="curve" smooth="yes" />
+      <point x="194.06" y="103" />
+      <point x="146.26" y="157" />
+      <point x="139.65" y="223" type="curve" smooth="yes" />
+      <point x="134.57" y="251" />
+      <point x="125.92" y="265" />
+      <point x="98.97" y="265" type="curve" />
+      <point x="47.61" y="265" type="line" smooth="yes" />
+      <point x="20.66" y="265" />
+      <point x="11" y="252" />
+      <point x="11" y="222" type="curve" smooth="yes" />
+      <point x="11" y="57" />
+      <point x="109.65" y="-11" />
+      <point x="267.28" y="-11" type="curve" smooth="yes" />
+      <point x="440.68" y="-11" />
+      <point x="519.5" y="63" />
+      <point x="519.5" y="251" type="curve" smooth="yes" />
+      <point x="519.5" y="394" />
+      <point x="468.14" y="455" />
+      <point x="353.22" y="470" type="curve" />
+      <point x="492.55" y="651" type="line" smooth="yes" />
+      <point x="512.38" y="673" />
+      <point x="519.5" y="695" />
+      <point x="519.5" y="719" type="curve" />
+      <point x="519.5" y="754" type="line" smooth="yes" />
+      <point x="519.5" y="788" />
+      <point x="505.26" y="800" />
+      <point x="471.7" y="800" type="curve" />
+    </contour>
   </outline>
   <lib>
     <dict>

@@ -2,9 +2,9 @@
 <glyph name="ezh" format="2">
   <advance width="491" />
   <unicode hex="0292" />
-  <anchor x="257" y="800" name="top" />
+  <anchor x="237" y="800" name="top" />
   <outline>
-    <component base="z" />
+    <component base="Ezh" />
   </outline>
   <lib>
     <dict>

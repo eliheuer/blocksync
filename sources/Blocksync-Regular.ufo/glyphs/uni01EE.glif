@@ -2,9 +2,9 @@
 <glyph name="Ezhcaron" format="2">
   <advance width="531.5" />
   <unicode hex="01EE" />
-  <anchor x="257.0" y="994" name="top" />
+  <anchor x="257.25" y="994" name="top" />
   <outline>
-    <component base="Z" />
+    <component base="Ezh" />
     <component base="caroncomb.case" xOffset="108.25" />
   </outline>
   <lib>
