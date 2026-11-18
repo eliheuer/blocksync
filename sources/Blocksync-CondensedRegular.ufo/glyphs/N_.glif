@@ -6,52 +6,52 @@
   <anchor x="286" y="800" name="top"/>
   <outline>
     <contour>
-      <point x="80" y="0" type="curve" smooth="yes"/>
-      <point x="183" y="0" type="line" smooth="yes"/>
-      <point x="217" y="0"/>
-      <point x="229" y="11"/>
-      <point x="229" y="46" type="curve" smooth="yes"/>
-      <point x="229" y="423" type="line" smooth="yes"/>
-      <point x="229" y="441"/>
-      <point x="235" y="446"/>
-      <point x="243" y="446" type="curve" smooth="yes"/>
-      <point x="250" y="446"/>
-      <point x="256" y="439"/>
-      <point x="258" y="423" type="curve" smooth="yes"/>
-      <point x="323" y="46" type="line" smooth="yes"/>
-      <point x="330" y="7"/>
-      <point x="347" y="0"/>
-      <point x="375" y="0" type="curve" smooth="yes"/>
-      <point x="514" y="0" type="line" smooth="yes"/>
-      <point x="549" y="0"/>
-      <point x="560" y="11"/>
-      <point x="560" y="46" type="curve" smooth="yes"/>
-      <point x="560" y="754" type="line" smooth="yes"/>
-      <point x="560" y="789"/>
-      <point x="549" y="800"/>
-      <point x="514" y="800" type="curve" smooth="yes"/>
-      <point x="411" y="800" type="line" smooth="yes"/>
-      <point x="377" y="800"/>
-      <point x="366" y="789"/>
-      <point x="366" y="754" type="curve" smooth="yes"/>
-      <point x="366" y="377" type="line" smooth="yes"/>
-      <point x="366" y="361"/>
-      <point x="361" y="354"/>
-      <point x="351" y="354" type="curve" smooth="yes"/>
-      <point x="342" y="354"/>
-      <point x="338" y="363"/>
-      <point x="336" y="377" type="curve" smooth="yes"/>
-      <point x="271" y="754" type="line" smooth="yes"/>
-      <point x="264" y="794"/>
-      <point x="246" y="800"/>
-      <point x="217" y="800" type="curve" smooth="yes"/>
-      <point x="80" y="800" type="line" smooth="yes"/>
-      <point x="46" y="800"/>
-      <point x="34" y="789"/>
-      <point x="34" y="754" type="curve" smooth="yes"/>
-      <point x="34" y="46" type="line" smooth="yes"/>
-      <point x="34" y="11"/>
-      <point x="46" y="0"/>
+      <point x="69" y="0" type="curve" smooth="yes"/>
+      <point x="113" y="0" type="line" smooth="yes"/>
+      <point x="139" y="0"/>
+      <point x="148" y="9"/>
+      <point x="148" y="35" type="curve" smooth="yes"/>
+      <point x="148" y="535" type="line" smooth="yes"/>
+      <point x="148" y="551"/>
+      <point x="151" y="558"/>
+      <point x="159" y="558" type="curve" smooth="yes"/>
+      <point x="170" y="558"/>
+      <point x="186" y="551"/>
+      <point x="195" y="532" type="curve" smooth="yes"/>
+      <point x="361" y="47" type="line" smooth="yes"/>
+      <point x="371" y="16"/>
+      <point x="382" y="0"/>
+      <point x="401" y="0" type="curve" smooth="yes"/>
+      <point x="525" y="0" type="line" smooth="yes"/>
+      <point x="551" y="0"/>
+      <point x="560" y="9"/>
+      <point x="560" y="35" type="curve" smooth="yes"/>
+      <point x="560" y="765" type="line" smooth="yes"/>
+      <point x="560" y="791"/>
+      <point x="551" y="800"/>
+      <point x="525" y="800" type="curve" smooth="yes"/>
+      <point x="481" y="800" type="line" smooth="yes"/>
+      <point x="455" y="800"/>
+      <point x="446" y="791"/>
+      <point x="446" y="765" type="curve" smooth="yes"/>
+      <point x="446" y="265" type="line" smooth="yes"/>
+      <point x="446" y="249"/>
+      <point x="443" y="242"/>
+      <point x="435" y="242" type="curve" smooth="yes"/>
+      <point x="424" y="242"/>
+      <point x="408" y="249"/>
+      <point x="399" y="268" type="curve" smooth="yes"/>
+      <point x="233" y="753" type="line" smooth="yes"/>
+      <point x="223" y="784"/>
+      <point x="212" y="800"/>
+      <point x="193" y="800" type="curve" smooth="yes"/>
+      <point x="69" y="800" type="line" smooth="yes"/>
+      <point x="43" y="800"/>
+      <point x="34" y="791"/>
+      <point x="34" y="765" type="curve" smooth="yes"/>
+      <point x="34" y="35" type="line" smooth="yes"/>
+      <point x="34" y="9"/>
+      <point x="43" y="0"/>
     </contour>
   </outline>
   <lib>

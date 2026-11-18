@@ -30,22 +30,22 @@
       <point x="29" y="0"/>
     </contour>
     <contour>
-      <point x="273" y="457" type="line" smooth="yes"/>
-      <point x="262" y="457"/>
-      <point x="257" y="465"/>
-      <point x="257" y="480" type="curve" smooth="yes"/>
-      <point x="257" y="606" type="line" smooth="yes"/>
-      <point x="257" y="621"/>
-      <point x="262" y="629"/>
-      <point x="273" y="629" type="curve" smooth="yes"/>
-      <point x="275" y="629" type="line" smooth="yes"/>
-      <point x="287" y="629"/>
-      <point x="291" y="621"/>
-      <point x="291" y="606" type="curve" smooth="yes"/>
-      <point x="291" y="480" type="line" smooth="yes"/>
-      <point x="291" y="465"/>
-      <point x="287" y="457"/>
-      <point x="275" y="457" type="curve" smooth="yes"/>
+      <point x="272" y="457" type="line" smooth="yes"/>
+      <point x="249" y="457"/>
+      <point x="238" y="465"/>
+      <point x="238" y="480" type="curve" smooth="yes"/>
+      <point x="238" y="606" type="line" smooth="yes"/>
+      <point x="238" y="621"/>
+      <point x="249" y="629"/>
+      <point x="272" y="629" type="curve" smooth="yes"/>
+      <point x="276" y="629" type="line" smooth="yes"/>
+      <point x="302" y="629"/>
+      <point x="310" y="621"/>
+      <point x="310" y="606" type="curve" smooth="yes"/>
+      <point x="310" y="480" type="line" smooth="yes"/>
+      <point x="310" y="465"/>
+      <point x="302" y="457"/>
+      <point x="276" y="457" type="curve" smooth="yes"/>
     </contour>
   </outline>
   <lib>

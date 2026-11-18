@@ -21,20 +21,20 @@
       <point x="126" y="-11"/>
     </contour>
     <contour>
-      <point x="331" y="160" type="curve" smooth="yes"/>
-      <point x="263" y="160"/>
-      <point x="229" y="206"/>
-      <point x="229" y="286" type="curve" smooth="yes"/>
-      <point x="229" y="514" type="line" smooth="yes"/>
-      <point x="229" y="594"/>
-      <point x="263" y="640"/>
-      <point x="331" y="640" type="curve" smooth="yes"/>
-      <point x="400" y="640"/>
-      <point x="434" y="594"/>
-      <point x="434" y="514" type="curve" smooth="yes"/>
-      <point x="434" y="286" type="line" smooth="yes"/>
-      <point x="434" y="206"/>
-      <point x="400" y="160"/>
+      <point x="332" y="86" type="curve" smooth="yes"/>
+      <point x="210" y="86"/>
+      <point x="141" y="138"/>
+      <point x="141" y="230" type="curve" smooth="yes"/>
+      <point x="141" y="571" type="line" smooth="yes"/>
+      <point x="141" y="663"/>
+      <point x="210" y="715"/>
+      <point x="332" y="715" type="curve" smooth="yes"/>
+      <point x="453" y="715"/>
+      <point x="522" y="663"/>
+      <point x="522" y="571" type="curve" smooth="yes"/>
+      <point x="522" y="230" type="line" smooth="yes"/>
+      <point x="522" y="138"/>
+      <point x="453" y="86"/>
     </contour>
   </outline>
   <lib>

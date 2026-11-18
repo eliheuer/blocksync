@@ -22,19 +22,19 @@
 		</contour>
 		<contour>
 			<point x="280" y="160" type="curve"/>
-			<point x="269" y="160"/>
-			<point x="263" y="171"/>
-			<point x="263" y="183" type="curve"/>
-			<point x="263" y="617" type="line"/>
-			<point x="263" y="629"/>
-			<point x="269" y="640"/>
+			<point x="259" y="160"/>
+			<point x="248" y="171"/>
+			<point x="248" y="183" type="curve"/>
+			<point x="248" y="617" type="line"/>
+			<point x="248" y="629"/>
+			<point x="259" y="640"/>
 			<point x="280" y="640" type="curve"/>
-			<point x="291" y="640"/>
-			<point x="297" y="629"/>
-			<point x="297" y="617" type="curve"/>
-			<point x="297" y="183" type="line"/>
-			<point x="297" y="171"/>
-			<point x="291" y="160"/>
+			<point x="301" y="640"/>
+			<point x="312" y="629"/>
+			<point x="312" y="617" type="curve"/>
+			<point x="312" y="183" type="line"/>
+			<point x="312" y="171"/>
+			<point x="301" y="160"/>
 		</contour>
 	</outline>
 	<lib>
