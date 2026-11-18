@@ -1,9 +1,34 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="horncomb" format="2">
   <unicode hex="031B" />
-  <anchor x="109" y="620" name="_top" />
+  <anchor x="-98" y="800" name="_top" />
   <outline>
-    <component base="quoteright" yOffset="-15" />
+    <contour>
+      <point x="27" y="703" type="line" />
+      <point x="27" y="688" />
+      <point x="36" y="681" />
+      <point x="50" y="681" type="curve" />
+      <point x="78" y="681" type="line" />
+      <point x="150" y="681" />
+      <point x="213" y="745" />
+      <point x="213" y="818" type="curve" />
+      <point x="213" y="862" type="line" />
+      <point x="213" y="877" />
+      <point x="208" y="883" />
+      <point x="194" y="883" type="curve" />
+      <point x="145" y="883" type="line" />
+      <point x="132" y="883" />
+      <point x="126" y="877" />
+      <point x="126" y="864" type="curve" />
+      <point x="126" y="823" type="line" />
+      <point x="126" y="770" />
+      <point x="106" y="742" />
+      <point x="52" y="742" type="curve" />
+      <point x="44" y="742" type="line" />
+      <point x="31" y="742" />
+      <point x="27" y="736" />
+      <point x="27" y="725" type="curve" />
+    </contour>
   </outline>
   <lib>
     <dict>

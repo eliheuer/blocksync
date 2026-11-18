@@ -5,10 +5,11 @@ languagesystem latn dflt;
 # Its own bottom anchor shifts with the ink for bases using automatic positioning.
 markClass uni0331 <anchor 0 0> @BSMacronBelow;
 # The mark origins and ink tops used here agree in all seven masters.
-# The A-breve + acute/grave/tilde composites use a 150-unit tone lift.
-@BSBreveTones = [acutecomb gravecomb tildecomb];
+# The A-breve + acute/grave/tilde/hook composites use a 150-unit tone lift.
+@BSBreveTones = [acutecomb gravecomb tildecomb hookabovecomb];
 @BSOtherAbove = [circumflexcomb macroncomb brevecomb dotaccentcomb dieresiscomb ringcomb hungarumlautcomb caroncomb];
 markClass acutecomb <anchor 137 800> @BSBreveTone;
+markClass hookabovecomb <anchor 114 800> @BSBreveTone;
 markClass [gravecomb tildecomb] <anchor 143 800> @BSBreveTone;
 markClass [circumflexcomb caroncomb] <anchor 149 800> @BSAboveMark;
 markClass [macroncomb dotaccentcomb dieresiscomb] <anchor 146 800> @BSAboveMark;
