@@ -14,7 +14,7 @@ GF_REPO_PATH ?= /Users/eli/GH/forks/fonts
 GF_CLEAN_REPO_PATH ?= /private/tmp/blocksync-google-fonts
 VALUES ?= documentation/google-fonts-final-values.template.json
 
-.PHONY: help setup venv build qa test proof reports source-readiness warning-worklist metadata-reachability-cleanup placeholder-audit decision-application-check family-name-readiness authorship-disclosure-readiness packager-source-strategy proof-review-readiness proof-review-packet release-metadata-readiness metadata-check metadata-final-check package-context-check release-archive-build release-archive-check prepare-gf-clean-checkout final-values-packet final-values-proposal maintainer-decision-request final-values-check apply-final-values package-dry-run-readiness packager-dry-run-record downstream-pr-draft downstream-pr-readiness submission-handoff-readiness google-fonts-reference-refresh agent-porting-manifest agent-reuse-readiness next-actions blockers script-gate-tests package-dry-run final-readiness-check release-check preflight preflight-only clean
+.PHONY: help setup venv build qa test proof proofs reports source-readiness warning-worklist metadata-reachability-cleanup placeholder-audit decision-application-check family-name-readiness authorship-disclosure-readiness packager-source-strategy proof-review-readiness proof-review-packet release-metadata-readiness metadata-check metadata-final-check package-context-check release-archive-build release-archive-check prepare-gf-clean-checkout final-values-packet final-values-proposal maintainer-decision-request final-values-check apply-final-values package-dry-run-readiness packager-dry-run-record downstream-pr-draft downstream-pr-readiness submission-handoff-readiness google-fonts-reference-refresh agent-porting-manifest agent-reuse-readiness next-actions blockers script-gate-tests package-dry-run final-readiness-check release-check preflight preflight-only clean
 
 help:
 	@printf '%s\n' \
@@ -28,7 +28,7 @@ help:
 		'  make qa             Build, then run Fontspector Google Fonts profile' \
 		'  make test           Check project structure and pinned Font.Garden QA' \
 		'  make check-repository  Check layout against the inherited archive baseline' \
-		'  make proof          Build, then generate the Font.Garden PDF and width proof' \
+		'  make proof          Build Print and Full Proofs with and without the red grid' \
 		'  make reports        Regenerate release/readiness reports' \
 		'  make source-readiness Validate designspace/UFO source readiness' \
 		'  make warning-worklist Generate the Fontspector warning worklist' \
@@ -102,8 +102,10 @@ test-google-fonts: $(BUILD)
 test-fontgarden: $(BUILD)
 	$(FGTOOLS) qa --checks fontgarden
 
+proofs: proof
+
 proof: $(BUILD)
-	$(FGTOOLS) media --proof $(PAGE)
+	$(VENV_PYTHON) sources/proof_review.py $(PAGE)
 	$(VENV_PYTHON) sources/width_proof.py
 
 # The existing GF handoff checks its separate Diffenator2 proof bundle.

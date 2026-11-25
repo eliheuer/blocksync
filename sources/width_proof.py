@@ -32,3 +32,24 @@ font-variation-settings:"wght" var(--wght),"wdth" var(--wdth)}}
 print(out / "widths.html")
 
 write_design_proof(font, out)
+
+pdfs = (
+    ("print-proof.pdf", "Print Proof"),
+    ("print-proof-grid.pdf", "Print Proof with Grid"),
+    ("full-proof.pdf", "Full Proof"),
+    ("full-proof-grid.pdf", "Full Proof with Grid"),
+)
+if all((out / name).is_file() for name, _ in pdfs):
+    links = "".join(f'<a href="{name}">{label}</a>' for name, label in pdfs)
+    (out / "index.html").write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocksync Proofs</title>
+<style>
+@font-face {{font-family:Blocksync;src:url("{font.name}");font-weight:400 900;font-stretch:75% 125%}}
+:root {{color-scheme:dark;background:#171717;color:#f4f4f4}}
+body {{max-width:960px;margin:48px auto;padding:0 24px;font:18px/1.45 Blocksync,sans-serif}}
+h1 {{font-size:clamp(32px,6vw,56px);font-weight:400}}
+nav {{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:12px 32px}}
+a {{color:inherit;text-underline-offset:.18em}}
+</style><main><h1>Blocksync Proofs</h1><nav aria-label="Proof PDFs">{links}</nav>
+<p><a href="widths.html">Two-axis specimen</a> · <a href="design.html">Drawing review</a></p>
+</main></html>""", encoding="utf-8")

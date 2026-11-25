@@ -17,7 +17,7 @@ two-axis proof.
 
 The local before-and-after proof is in
 `output/drawings/review/blocksync-before-and-after.png`. The standard proof
-is in `output/proof/proof.pdf`. Review the Regular rhythm in both poster
+index is in `output/proof/index.html`. Review the Regular rhythm in both poster
 titles, the smallest intended size for Black, and the accented and barred
 forms in words. All glyphs remain orange pending Eli’s review.
 
