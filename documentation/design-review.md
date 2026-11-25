@@ -1,5 +1,39 @@
 # Blocksync design review
 
+## Local drawing branch
+
+The design branch has new Regular-to-Bold progression for all 26 capitals
+and all ten numerals. It also has redrawn Ezh, long s, Eng, barred letters,
+attached cedillas and ogoneks, and Vietnamese horns and hooks. The revised
+kerning separates the colliding poster pairs. The full sweep found no
+intersections greater than one square font unit among the 124 tested
+characters across 231 axis positions.
+
+The spacing follow-up keeps Ħ and ħ advances stable through the weight
+axis, gives the ampersand a matching Regular and Black, and replaces the
+misaligned section-sign components with a single drawing whose diagonal
+counter stays open in Black. Review these in the spacing line of the
+two-axis proof.
+
+The local before-and-after proof is in
+`output/drawings/review/blocksync-before-and-after.png`. The standard proof
+is in `output/proof/proof.pdf`. Review the Regular rhythm in both poster
+titles, the smallest intended size for Black, and the accented and barred
+forms in words. All glyphs remain orange pending Eli’s review.
+
+Fontspector flags the single-counter construction of `ǵ` and points one
+or two units from its expected alignment lines. At 26 and 62 px, the
+acute reads distinctly, Q aligns with O, the U-ogonek join stays
+connected, and the Vietnamese hook and circumflex remain distinct. The
+review retained these outlines.
+
+The six downstream subset failures all concern U+0331 (combining macron
+below). The complete variable font contains the mark. Google's web subset
+data omits it for these language samples. Resolving the serving coverage
+requires coordination with Google Fonts during onboarding.
+
+## Published candidate before the drawing pass
+
 Eli has placed Google Fonts submission on hold. This review covers the compiled font from `46cd53e51744630b4f92e2a2e5957b41e6bd9294`. The heavier normal-width Black has design approval. The remaining weight system, letter identities and spacing still need work. [Live design proof](https://eliheuer.github.io/blocksync/proof/design.html)
 
 | Priority | Evidence in the release font | First repair batch |

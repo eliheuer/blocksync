@@ -2,6 +2,11 @@
 
 **Submission is on hold pending Eli’s design review.** The maintainer requested preparation only. Keep the issue and pull request as drafts until he gives the go-ahead.
 
+The packaged revision below predates the local drawing branch. See the
+[local drawing review](design-review.md#local-drawing-branch) for the
+changes awaiting review. The packaged font and public proof describe the
+earlier candidate.
+
 ## Release candidate
 
 - Upstream repo: https://github.com/eliheuer/blocksync

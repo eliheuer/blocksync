@@ -17,6 +17,11 @@ label = "Accents"
 scripts = ["Latin"]
 text = "Ç Ç ǵ ǵ Ắ Ắ ắ ắ ¼ ½ ¾"
 
+# Review wide and condensed spacing around the ampersand, barred H and section sign.
+[sample.spacing]
+label = "Spacing"
+scripts = ["Latin"]
+text = "TYPE & FORM · ĦOBŻ · BAĦAR · saħħa · § 12 · §§ 2–4"
 
 # Words from the Google Fonts Amarakaeri, Mezquital Otomi and Secoya specimens.
 [sample.below]
