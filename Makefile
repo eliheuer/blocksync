@@ -27,6 +27,7 @@ help:
 		'  make build          Build variable and static TTFs into fonts/' \
 		'  make qa             Build, then run Fontspector Google Fonts profile' \
 		'  make test           Check project structure and pinned Font.Garden QA' \
+		'  make check-repository  Check layout against the inherited archive baseline' \
 		'  make proof          Build, then generate the Font.Garden PDF and width proof' \
 		'  make reports        Regenerate release/readiness reports' \
 		'  make source-readiness Validate designspace/UFO source readiness' \
@@ -84,9 +85,12 @@ build: setup
 qa: $(BUILD)
 	./scripts/check_gf_fonts.sh
 
-test: $(BUILD) preflight-only
-	$(VENV_PYTHON) sources/test_assignment.py
+.PHONY: check-repository
+check-repository: setup
 	$(VENV_PYTHON) sources/check_layout.py
+
+test: $(BUILD) preflight-only check-repository
+	$(VENV_PYTHON) sources/test_assignment.py
 	$(FGTOOLS) qa
 
 namecheck-live: setup
