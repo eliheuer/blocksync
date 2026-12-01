@@ -33,7 +33,7 @@ The pinned Font.Garden tools build the variable font and 18 static proofs from t
 
 Open `output/index.html` for the proof and media index. It lists the standard and Blocksync PDF editions, the browser proofs, the print specimen, images, carousels and animations as they are rendered. The original `output/proof/index.html` address also works. To serve the files locally, run `python3 -m http.server 8770 --bind 127.0.0.1 --directory output` and open `http://127.0.0.1:8770/`.
 
-Use `make index` to refresh the page from existing outputs. Each render command also refreshes it. With a built font, `make media NO_BUILD=1 FORMAT=weight-axis CANVAS=portrait` renders one animation. Use `FORMAT=images` for the image collection, `make specimen NO_BUILD=1` for the print specimen and `make proofs NO_BUILD=1` for the standard and family proofs. `make site` builds the complete local site.
+Use `make index` to refresh the page from existing outputs. The pinned fgtools package supplies the index layout. Blocksync registers its extra PDFs and browser proofs in `documentation/media/brand.toml`. Each render command also refreshes it. With a built font, `make media NO_BUILD=1 FORMAT=weight-axis CANVAS=portrait` renders one animation. Use `FORMAT=images` for the image collection, `make specimen NO_BUILD=1` for the print specimen and `make proofs NO_BUILD=1` for the standard and family proofs. Run `make standard-proofs`, `make family-proofs`, or `make browser-proofs` to refresh one collection. Each accepts `NO_BUILD=1` with a built font. `make site` builds the complete local site.
 
 CI updates the existing GitHub Pages branch after the checks pass on main. Release events attach the built fonts and reports to the tagged release.
 

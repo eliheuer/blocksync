@@ -8,4 +8,4 @@
 #
 # fgtools is the shared tooling of Font.Garden projects, pinned to a commit.
 # It brings gftools, fontc and Fontspector support with it.
-fgtools @ git+https://github.com/fontgarden/fgtools@9d8e75235c9fcb45de80688283a287cbfd215bb3
+fgtools @ git+https://github.com/fontgarden/fgtools@c5663ceff5179fb5df1e426c890a0a7284b14b86

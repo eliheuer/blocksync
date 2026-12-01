@@ -5,15 +5,8 @@ import shutil
 import tomllib
 from urllib.parse import quote
 
-from fgtools import project, proofs
+from fgtools import project
 from design_proof import write as write_design_proof
-from review_index import BROWSER_PROOFS, FAMILY_BOOKS, write_index
-
-
-def require_files(folder, names):
-    missing = [str(folder / name) for name in names if not (folder / name).is_file()]
-    if missing:
-        raise SystemExit("Missing proof files:\n" + "\n".join(missing))
 
 
 def write_widths(family, font, out):
@@ -38,18 +31,10 @@ font-variation-settings:"wght" var(--wght),"wdth" var(--wdth)}}
 
 def collect_site(out, font):
     site = out.parent / "site"
-    target = site / "proof"
-    require_files(target, (name for name, _ in proofs.BOOKS))
-    extras = [name for name, _ in (*FAMILY_BOOKS, *BROWSER_PROOFS)] + [font.name]
-    require_files(out, extras)
-    for name in extras:
-        destination = target / name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(out / name, destination)
     # Preserve the original site-root specimen and its relative font URL.
     for name in ("widths.html", font.name):
         shutil.copy2(out / name, site / name)
-    return write_index(site)
+    return site / "index.html"
 
 
 def main():
@@ -69,8 +54,7 @@ def main():
     shutil.copy2(font, out / font.name)
     write_widths(family, font, out)
     write_design_proof(font, out)
-    require_files(out, (name for name, _ in (*proofs.BOOKS, *FAMILY_BOOKS, *BROWSER_PROOFS)))
-    project.show(write_index(out.parent))
+    project.show(out / "widths.html")
 
 
 if __name__ == "__main__":

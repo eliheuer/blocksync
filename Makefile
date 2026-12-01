@@ -30,6 +30,7 @@ help:
 		'  make check-repository  Check layout against the inherited archive baseline' \
 		'  make index          Refresh the proof and media index from existing renders' \
 		'  make proofs         Build standard and Blocksync editions and their review index' \
+		'  make standard-proofs / family-proofs / browser-proofs  Rebuild one collection' \
 		'  make reports        Regenerate release/readiness reports' \
 		'  make source-readiness Validate designspace/UFO source readiness' \
 		'  make warning-worklist Generate the Fontspector warning worklist' \
@@ -109,16 +110,25 @@ test-google-fonts: $(BUILD)
 test-fontgarden: $(BUILD)
 	$(FGTOOLS) qa --checks fontgarden
 
-.PHONY: index
+.PHONY: index standard-proofs family-proofs browser-proofs
 index:
-	$(VENV_PYTHON) sources/review_index.py
+	$(FGTOOLS) index
 
 proof: proofs
 
-proofs: setup $(BUILD)
-	$(VENV_PYTHON) sources/proof_review.py $(PAGE)
+proofs: standard-proofs family-proofs browser-proofs
+
+standard-proofs: setup $(BUILD)
 	$(FGTOOLS) proofs $(PAGE)
+	$(FGTOOLS) index
+
+family-proofs: setup $(BUILD)
+	$(VENV_PYTHON) sources/proof_review.py $(PAGE)
+	$(FGTOOLS) index
+
+browser-proofs: setup $(BUILD)
 	$(VENV_PYTHON) sources/width_proof.py
+	$(FGTOOLS) index
 
 # The existing GF handoff checks its separate Diffenator2 proof bundle.
 proof-legacy: $(BUILD)
@@ -166,11 +176,11 @@ proof-web: $(BUILD)
 
 specimen: $(BUILD)
 	$(FGTOOLS) media --specimen $(PAGE)
-	$(VENV_PYTHON) sources/review_index.py
+	$(FGTOOLS) index
 
 media: $(BUILD)
 	$(FGTOOLS) media $(FORMAT) $(if $(CANVAS),--canvas $(CANVAS),)
-	$(VENV_PYTHON) sources/review_index.py
+	$(FGTOOLS) index
 
 formats:
 	$(FGTOOLS) media --list

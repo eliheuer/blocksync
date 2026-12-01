@@ -9,3 +9,21 @@ designer = "Eli Heuer"
 url = "https://github.com/eliheuer/blocksync"
 words = ["Blocksync", "Knowledge", "Triumphant", "DIE", "GNU", "TYPOGRAFIE"]
 glyphs = ["O", "N", "R", "g", "¼", "Ắ"]
+
+[[review.sections]]
+title = "Blocksync family proofs"
+description = "Reading pages for named weights and width extremes."
+[review.sections.links]
+"proof/family/print-proof.pdf" = "Print Proof"
+"proof/family/print-proof-grid.pdf" = "Print Proof with red grid"
+"proof/family/full-proof.pdf" = "Full Proof"
+"proof/family/full-proof-grid.pdf" = "Full Proof with red grid"
+"specimen/blocksync-specimen.pdf" = "Print specimen"
+
+[[review.sections]]
+title = "Browser proofs"
+description = "Inspect both axes, letter shapes and overlapping pairs."
+assets = ["proof/Blocksync[wdth,wght].ttf"]
+[review.sections.links]
+"proof/widths.html" = "Width and weight specimen"
+"proof/design.html" = "Drawing review"
