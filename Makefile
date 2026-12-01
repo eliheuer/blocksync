@@ -30,6 +30,7 @@ help:
 		'  make check-repository  Check layout against the inherited archive baseline' \
 		'  make index          Refresh the proof and media index from existing renders' \
 		'  make media-generic / media-custom  Render shared or family layouts' \
+		'  make formats / copy-format FORMAT=... [AS=...]  List or copy a layout' \
 		'  make site / release-site  Package existing files or render the complete collection' \
 		'  make proofs         Build standard and Blocksync editions and their review index' \
 		'  make standard-proofs / family-proofs / browser-proofs  Rebuild one collection' \
@@ -187,8 +188,13 @@ media media-generic media-custom:
 	$(FGTOOLS) media $(if $(filter media-%,$@),--layouts $(patsubst media-%,%,$@)) $(FORMAT) $(if $(CANVAS),--canvas $(CANVAS),) $(if $(LATTICE),--lattice,)
 	$(FGTOOLS) index
 
-formats:
+formats: ## List the media layouts and canvases
 	$(FGTOOLS) media --list
+
+copy-format: ## Copy a shared layout into this family, optionally under a new name
+	@test -n "$(strip $(FORMAT))" || { echo 'Usage: make copy-format FORMAT=002 [AS=family-002]' >&2; exit 2; }
+	# Make predefines AS for the assembler. Only forward a name supplied by the caller.
+	$(FGTOOLS) media --copy "$(FORMAT)" $(if $(and $(filter command,$(origin AS)),$(strip $(AS))),--as "$(AS)",)
 
 site: index
 	$(FGTOOLS) site
@@ -200,7 +206,7 @@ site: index
 release-site: proofs specimen media
 	$(MAKE) site
 
-.PHONY: release-site media-generic media-custom
+.PHONY: release-site media-generic media-custom copy-format
 
 .PHONY: namecheck-live proof-legacy test-google-fonts test-fontgarden status queue check-design check-changes render diff runebender runebender-mcp runebender-font-mcp runebender-cli proof-web specimen media formats site
 
