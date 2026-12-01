@@ -28,7 +28,8 @@ help:
 		'  make qa             Build, then run Fontspector Google Fonts profile' \
 		'  make test           Check project structure and pinned Font.Garden QA' \
 		'  make check-repository  Check layout against the inherited archive baseline' \
-		'  make proof          Build Print and Full Proofs with and without the red grid' \
+		'  make index          Refresh the proof and media index from existing renders' \
+		'  make proofs         Build standard and Blocksync editions and their review index' \
 		'  make reports        Regenerate release/readiness reports' \
 		'  make source-readiness Validate designspace/UFO source readiness' \
 		'  make warning-worklist Generate the Fontspector warning worklist' \
@@ -76,6 +77,12 @@ venv: setup
 $(VENV)/.fontgarden-tools: requirements.txt requirements.in
 	test -x $(VENV_PYTHON) || $(SETUP_PYTHON) -m venv $(VENV)
 	$(VENV_PYTHON) -m pip install -r requirements.txt
+	# fgtools commits can share a package version. Verify the installed Git pin.
+	@pin="$$(sed -n '/^fgtools @ /p' requirements.txt)"; \
+	if ! $(VENV_PYTHON) -m pip freeze | grep -Fxq "$$pin"; then \
+		$(VENV_PYTHON) -m pip install --no-deps --force-reinstall "$$pin" && \
+		$(VENV_PYTHON) -m pip freeze | grep -Fx "$$pin"; \
+	fi
 	$(FGTOOLS) install-tools
 	touch $@
 
@@ -102,10 +109,15 @@ test-google-fonts: $(BUILD)
 test-fontgarden: $(BUILD)
 	$(FGTOOLS) qa --checks fontgarden
 
-proofs: proof
+.PHONY: index
+index:
+	$(VENV_PYTHON) sources/review_index.py
 
-proof: $(BUILD)
+proof: proofs
+
+proofs: setup $(BUILD)
 	$(VENV_PYTHON) sources/proof_review.py $(PAGE)
+	$(FGTOOLS) proofs $(PAGE)
 	$(VENV_PYTHON) sources/width_proof.py
 
 # The existing GF handoff checks its separate Diffenator2 proof bundle.
@@ -154,17 +166,18 @@ proof-web: $(BUILD)
 
 specimen: $(BUILD)
 	$(FGTOOLS) media --specimen $(PAGE)
+	$(VENV_PYTHON) sources/review_index.py
 
 media: $(BUILD)
 	$(FGTOOLS) media $(FORMAT) $(if $(CANVAS),--canvas $(CANVAS),)
+	$(VENV_PYTHON) sources/review_index.py
 
 formats:
 	$(FGTOOLS) media --list
 
 site: proof specimen media
 	$(FGTOOLS) site
-	cp output/proof/widths.html output/site/widths.html
-	cp fonts/variable/*.ttf output/site/
+	$(VENV_PYTHON) sources/width_proof.py --site
 
 .PHONY: namecheck-live proof-legacy test-google-fonts test-fontgarden status queue check-design check-changes render diff runebender runebender-mcp runebender-font-mcp runebender-cli proof-web specimen media formats site
 

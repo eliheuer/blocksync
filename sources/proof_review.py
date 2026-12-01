@@ -1,19 +1,16 @@
-"""Build the Blocksync print and screen review editions from the Font.Garden plot."""
+"""Draw the Blocksync family editions with the shared Font.Garden PDF renderer."""
 from argparse import ArgumentParser
+from copy import copy
 from pathlib import Path
-from subprocess import run
 from tempfile import TemporaryDirectory
 from unicodedata import category, normalize
 
 import uharfbuzz as hb
-from fgtools import media, project
+from fgtools import media, media_layout, project, proofs
+from filelock import FileLock
 from fontTools.ttLib import TTFont
 
-OUTPUT = Path(__file__).resolve().parent.parent / 'output'
-PROOF = OUTPUT / 'proof' / 'proof.pdf'
-PROOF_NAMES = ('print-proof.pdf', 'full-proof.pdf')
-GRID_PROOFS = ('print-proof-grid.pdf', 'full-proof-grid.pdf')
-PLOT = OUTPUT / 'media' / '.build' / 'proof.pdf.plot'
+BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 COLUMNS = (69, 309, 549)
 COLUMN_WIDTH = 224
 
@@ -27,43 +24,65 @@ PASSAGE = (
 )
 
 
-def proof_text(x, y, size, weight, text, width=100):
-    return f'text\t{x}\t{y}\t{size}\t{weight},{width}\t0\t0\t0\t255\t\t{text}'
+class FamilySheet(media_layout.Sheet):
+    """Lay out Blocksync's existing reading pages in PDF points measured from the baseline."""
+
+    def from_bottom(self, points):
+        return self.grid['height'] - points / self.grid['scale']
+
+    def draw_text(self, x, y, size, weight, text, width=100, *, span=None):
+        scale = self.grid['scale']
+        self.add('text', x / scale, self.from_bottom(y), size / scale,
+                 f'{weight:g},wdth={width:g}', self.colors['ink'], '', text)
+        if span is None:
+            left = max(col for col in COLUMNS if col <= x + 1)
+            span = (left, left + COLUMN_WIDTH)
+        self.pages[-1]['baselines'].add((*span, y))
+
+    def draw_rule(self, y):
+        scale = self.grid['scale']
+        top = self.from_bottom(y)
+        self.add('line', COLUMNS[0] / scale, top, (COLUMNS[-1] + COLUMN_WIDTH) / scale,
+                 top, 1 / scale, self.colors['ink'])
+
+    def page(self, duration=0):
+        super().page(duration)
+        self.pages[-1]['baselines'] = set()
+        return self
 
 
-def right_label(font, y, text):
+def right_label(sheet, y, text):
+    font = sheet.type
     size = 12
     end = COLUMNS[-1] + COLUMN_WIDTH
     ink_right = font.measure(text, 400)[2]
-    return proof_text(end - size * ink_right, y, size, 400, text)
+    sheet.draw_text(end - size * ink_right, y, size, 400, text)
 
 
-def proof_rule(y, left=69, right=773):
-    return f'line\t{left}\t{y}\t{right}\t{y}\t1\t0\t0\t0\t255'
-
-
-def cover_title(font, weight, title_top, unit):
+def cover_title(sheet, weight, title_top, unit):
+    font = sheet.type
     title = font.family
     _, ink_left, ink_right = font.measure(title, weight)
     size = min(88, (COLUMNS[-1] + COLUMN_WIDTH - COLUMNS[0]) / (ink_right - ink_left))
     # Leave room for the y descender and keep both cap lines on the grid.
     baseline = title_top - unit - unit * round(size * font.cap / unit)
-    return baseline, proof_text(COLUMNS[0] - size * ink_left, baseline, size, weight, title)
+    sheet.draw_text(COLUMNS[0] - size * ink_left, baseline, size, weight, title,
+                    span=(COLUMNS[0], COLUMNS[-1] + COLUMN_WIDTH))
+    return baseline
 
 
-def cover(font, facts, weights, stamp):
+def cover(sheet, facts, weights, stamp):
+    font = sheet.type
     left, middle, right = COLUMNS
     unit = 8
     header_baseline = 521.5 - 2 * unit
-    yield proof_text(left, header_baseline, 12, 400, font.family)
-    yield proof_text(middle, header_baseline, 12, 400, stamp)
-    yield right_label(font, header_baseline, 'github.com/eliheuer/blocksync')
+    sheet.draw_text(left, header_baseline, 12, 400, font.family)
+    sheet.draw_text(middle, header_baseline, 12, 400, stamp)
+    right_label(sheet, header_baseline, 'github.com/eliheuer/blocksync')
     title_top = header_baseline - unit
-    yield proof_rule(title_top)
-    baseline, title_row = cover_title(font, 400, title_top, unit)
-    yield title_row
-    baseline, title_row = cover_title(font, 700, baseline - 2 * unit, unit)
-    yield title_row
+    sheet.draw_rule(title_top)
+    baseline = cover_title(sheet, 400, title_top, unit)
+    baseline = cover_title(sheet, 700, baseline - 2 * unit, unit)
 
     bands = [
         ('Design Space', [
@@ -90,13 +109,13 @@ def cover(font, facts, weights, stamp):
     top = baseline - 3 * unit
     leading = 2 * unit
     for heading, rows in bands:
-        yield proof_rule(top)
+        sheet.draw_rule(top)
         first = top - 2 * unit
-        yield proof_text(left, first, 12, 400, heading)
+        sheet.draw_text(left, first, 12, 400, heading)
         for row, (label, value) in enumerate(rows):
             y = first - row * leading
-            yield proof_text(middle, y, 12, 400, label)
-            yield right_label(font, y, value)
+            sheet.draw_text(middle, y, 12, 400, label)
+            right_label(sheet, y, value)
         top = first - (len(rows) - 1) * leading - unit
 
 
@@ -138,12 +157,13 @@ def paired_lines(face, measure, size, limit):
         yield without_marks(line), line
 
 
-def reading_page(font, face, style, weight, width, guides):
+def reading_page(sheet, face, style, weight, width):
+    font = sheet.type
     left, middle, right = COLUMNS
-    yield proof_text(left, 497.5, 12, 400, font.family)
-    yield proof_text(middle, 497.5, 12, 400, f'Latin · {style} {weight:g} / {width:g}%')
-    yield right_label(font, 497.5, '8/10 pt · 16/20 pt')
-    yield proof_rule(489.5)
+    sheet.draw_text(left, 497.5, 12, 400, font.family)
+    sheet.draw_text(middle, 497.5, 12, 400, f'Latin · {style} {weight:g} / {width:g}%')
+    right_label(sheet, 497.5, '8/10 pt · 16/20 pt')
+    sheet.draw_rule(489.5)
     face.set_variations({'wght': weight, 'wdth': width})
     for size, baseline, x, end in [(8, 457.5, left, left + COLUMN_WIDTH),
                                    (16, 453.5, middle, right + COLUMN_WIDTH)]:
@@ -152,166 +172,135 @@ def reading_page(font, face, style, weight, width, guides):
         for i, pair in enumerate(paired_lines(face, end - x, size, room)):
             for band, line in enumerate(pair):
                 y = baseline - i * leading - band * 208
-                guides.append((x, end, y))
-                yield proof_text(x, y, size, weight, line, width)
+                sheet.draw_text(x, y, size, weight, line, width, span=(x, end))
 
 
-def grid_lines(baselines, screen=False):
-    tint = '28\t8\t8' if screen else '255\t247\t247'
-    rule = '94\t37\t37' if screen else '244\t191\t191'
-    left, _, right = COLUMNS
-    end = right + COLUMN_WIDTH
-    bottom, top = 73.5, 521.5
-    if baselines is not None:
-        for x in COLUMNS:
-            yield f'rect\t{x}\t{bottom}\t{COLUMN_WIDTH}\t{top-bottom}\t{tint}\t255'
-        minor = '58\t25\t25' if screen else '249\t221\t221'
-        major = '88\t37\t37' if screen else '236\t185\t185'
-        baseline = '156\t65\t65' if screen else '201\t110\t110'
-        for offset in range(8, int(end - left), 8):
-            color, width = (major, 0.4) if offset % 32 == 0 else (minor, 0.25)
-            x = left + offset
-            yield f'line\t{x}\t{bottom}\t{x}\t{top}\t{width}\t{color}\t255'
-        for offset in range(8, int(top - bottom), 8):
-            color, width = (major, 0.4) if offset % 32 == 0 else (minor, 0.25)
-            y = bottom + offset
-            yield f'line\t{left}\t{y}\t{end}\t{y}\t{width}\t{color}\t255'
-        for x1, x2, y in baselines:
-            if (y - bottom) % 2:
-                raise ValueError(f'Proof baseline at {y} falls outside the 2 pt grid')
-            yield f'line\t{x1}\t{y}\t{x2}\t{y}\t0.45\t{baseline}\t255'
-    for x in (left, end):
-        yield f'line\t{x}\t{bottom}\t{x}\t{top}\t0.5\t{rule}\t255'
-    for y in (bottom, top):
-        yield f'line\t{left}\t{y}\t{end}\t{y}\t0.5\t{rule}\t255'
-
-
-def proof_content(include_cover):
-    canvas, font_row, _, *lines = PLOT.read_text().splitlines()
-    layout = project.load(OUTPUT.parent)
-    font, facts = media.font_type(layout)
-    if Path(font_row.split('\t')[1]) != font.path:
-        raise ValueError('Run make proofs to update the detail pages for the current font.')
+def reading_sheet(job, canvas, units, screen):
+    font = job.type
     with TTFont(font.path, lazy=True) as built:
-        width_axis = next(a for a in built['fvar'].axes if a.axisTag == 'wdth')
-        facts.update(width_range=f'{width_axis.minValue:g}–{width_axis.maxValue:g}%',
+        axis = next(a for a in built['fvar'].axes if a.axisTag == 'wdth')
+        facts = dict(job.facts, width_range=f'{axis.minValue:g}–{axis.maxValue:g}%',
                      cap=built['OS/2'].sCapHeight, xheight=built['OS/2'].sxHeight)
         weights = sorted(
-            (i.coordinates['wght'], built['name'].getDebugName(i.subfamilyNameID))
-            for i in built['fvar'].instances if i.coordinates['wdth'] == width_axis.defaultValue
+            (instance.coordinates['wght'], built['name'].getDebugName(instance.subfamilyNameID))
+            for instance in built['fvar'].instances if instance.coordinates['wdth'] == axis.defaultValue
         )
-        if not font.covers(PASSAGE + without_marks(PASSAGE)):
-            raise ValueError('Missing character in the Latin reading sample.')
-    print_pages = []
-    replaced = {1} if include_cover else set()
-    stamp = f'Version {facts["version"]}'
-    page_number = 0
-    for row in lines:
-        if row.startswith('page\t'):
-            page_number += 1
-        elif row.startswith('text\t'):
-            label = row.rsplit('\t', 1)[-1]
-            if label == 'Reading, Latin':
-                replaced.add(page_number)
-            elif page_number in replaced and label.startswith('Version '):
-                version, *revision = label.split(maxsplit=2)[1:]
-                stamp = ' · '.join([f'Version {version}', *revision])
+    if not font.covers(PASSAGE + without_marks(PASSAGE)):
+        raise ValueError('Missing character in the Latin reading sample.')
 
-    print_pages.append(tuple(cover(font, facts, weights, stamp)))
-    # Give both display lines full-measure guides.
-    cover_guides = []
-    for row in print_pages[0]:
-        fields = row.split('\t')
-        if fields[0] == 'text':
-            x, y, size = map(float, fields[1:4])
-            left = COLUMNS[0] if size != 12 else max(col for col in COLUMNS if col <= x + 1)
-            end = COLUMNS[-1] + COLUMN_WIDTH if size != 12 else left + COLUMN_WIDTH
-            cover_guides.append((left, end, y))
-    page_guides = [cover_guides]
+    sheet = FamilySheet(media_layout.lattice(canvas, units), font, name='Blocksync reading')
+    sheet.colors.update(ink=WHITE if screen else BLACK, ground=BLACK if screen else WHITE)
+    sheet.page()
+    stamp = f'Version {facts["version"]}'
+    if job.stamp.startswith(stamp + ' '):
+        stamp += ' · ' + job.stamp[len(stamp) + 1:]
+    cover(sheet, facts, weights, stamp)
     face = hb.Font(font.face)
-    styles = [(weight, style, width_axis.defaultValue) for weight, style in weights]
-    for width, style in ((width_axis.minValue, 'Condensed'), (width_axis.maxValue, 'Expanded')):
+    styles = [(weight, style, axis.defaultValue) for weight, style in weights]
+    for width, style in ((axis.minValue, 'Condensed'), (axis.maxValue, 'Expanded')):
         styles.extend((weight, style, width) for weight in (font.low, font.high))
     for weight, style, width in styles:
-        guides = [(x, x + COLUMN_WIDTH, 497.5) for x in COLUMNS]
-        print_pages.append(tuple(reading_page(font, face, style, weight, width, guides)))
-        page_guides.append(guides)
-    return canvas, font_row, print_pages, page_guides, replaced
+        sheet.page()
+        reading_page(sheet, face, style, weight, width)
+    return sheet
 
 
-def review_plotter():
-    # The pinned Font.Garden plotter sends only weight. Extend its text command
-    # for reading pages while retaining its exact behavior on generic detail pages.
-    original = 'ctx.font_variation("wght", number(f[4]) as f32);'
-    source = media.PLOTTER.read_text()
-    if source.count(original) != 1:
-        raise ValueError('Update the review plotter for the installed Font.Garden version.')
-    result = PLOT.with_name('review-plotter.rs')
-    result.write_text(source.replace(original, """let mut axes = f[4].split(',');
-                            ctx.font_variation("wght", number(axes.next().unwrap()) as f32);
-                            if let Some(width) = axes.next() {
-                                ctx.font_variation("wdth", number(width) as f32);
-                            }"""))
-    return result
+class ScreenDetail(media_layout.Sheet):
+    """Use the original Blocksync screen palette and the shared detail layouts."""
+
+    def __init__(self, grid, font, colors, name):
+        super().__init__(grid, font, colors, name)
+        self.colors = dict.fromkeys(self.colors, WHITE)
+        self.colors['ground'] = BLACK
 
 
-def draw_proof(plotter, folder, name, canvas, font, rows):
-    result = folder / name
-    plot = result.with_suffix('.plot')
-    plot.write_text('\n'.join([canvas, font, f'output\t{result}', *rows]) + '\n')
-    run([media.designbot(), str(plotter), '--output', str(result), '--', f'plot={plot}'], check=True)
-    return result
+def grid_items(sheet, baselines, screen):
+    """The family grid has column and baseline guides on reading pages, and a frame on details."""
+    scale = sheet.grid['scale']
+    height = sheet.grid['height']
+    left, end = COLUMNS[0], COLUMNS[-1] + COLUMN_WIDTH
+    bottom, top = 73.5, 521.5
+
+    def rule(x1, y1, x2, y2, weight, color):
+        return ('line', x1 / scale, height - y1 / scale, x2 / scale, height - y2 / scale,
+                weight / scale, color)
+
+    if baselines is not None:
+        tint = (28, 8, 8) if screen else (255, 247, 247)
+        for x in COLUMNS:
+            yield ('rect', x / scale, height - top / scale, COLUMN_WIDTH / scale, (top - bottom) / scale, tint)
+        minor, major = ((58, 25, 25), (88, 37, 37)) if screen else ((249, 221, 221), (236, 185, 185))
+        for offset in range(8, int(end - left), 8):
+            color, weight = (major, 0.4) if offset % 32 == 0 else (minor, 0.25)
+            yield rule(left + offset, bottom, left + offset, top, weight, color)
+        for offset in range(8, int(top - bottom), 8):
+            color, weight = (major, 0.4) if offset % 32 == 0 else (minor, 0.25)
+            yield rule(left, bottom + offset, end, bottom + offset, weight, color)
+        baseline_color = (156, 65, 65) if screen else (201, 110, 110)
+        for x1, x2, y in sorted(baselines):
+            if (y - bottom) % 2:
+                raise ValueError(f'Proof baseline at {y} falls outside the 2 pt grid')
+            yield rule(x1, y, x2, y, 0.45, baseline_color)
+    frame_color = (94, 37, 37) if screen else (244, 191, 191)
+    for x in (left, end):
+        yield rule(x, bottom, x, top, 0.5, frame_color)
+    for y in (bottom, top):
+        yield rule(left, y, end, y, 0.5, frame_color)
 
 
-def screen_rows(rows):
-    for row in rows:
-        fields = row.split('\t')
-        command = fields[0]
-        color = {'page': 2, 'text': 5, 'line': 6}.get(command)
-        if color is None:
-            raise ValueError(f'Unsupported Full Proof drawing command: {command}')
-        fields[color:color + 3] = ['0' if command == 'page' else '255'] * 3
-        yield '\t'.join(fields)
+def with_grid(sheet, screen):
+    edition = copy(sheet)
+    edition.pages = []
+    for page in sheet.pages:
+        guides = grid_items(sheet, page.get('baselines'), screen)
+        edition.pages.append({**page, 'items': [*guides, *page['items']]})
+    return edition
 
 
-def prepare_proofs(include_cover):
-    plotter = review_plotter()
-    with TemporaryDirectory(dir=PROOF.parent) as work:
-        folder = Path(work)
-        canvas, font, print_pages, page_guides, replaced = proof_content(include_cover)
-        page_start = 'page\t0\t255\t255\t255'
-        # Both editions use this page sequence. Print stops after the reading pages.
-        pages = [(page_start, *page) for page in print_pages]
-        print_count = len(pages)
-        page_number = 0
-        for row in PLOT.read_text().splitlines()[3:]:
-            if row.startswith('page\t'):
-                page_number += 1
-                if page_number not in replaced:
-                    pages.append([])
-            if page_number and page_number not in replaced:
-                pages[-1].append(row)
+def build(layout, names):
+    selected = media.pages(media.PROOF, names)
+    if not media.designbot():
+        raise SystemExit(f'The proofs need DesignBot. Install it with {media.INSTALL}.')
+    canvas = media.canvases()['page']
+    units = media.project_layout(layout)
+    font, facts = media.font_type(layout)
+    brand = media.load_brand(layout)
+    job = media.make_job(layout, brand, font, facts)
+    reading = {screen: reading_sheet(job, canvas, units, screen) for screen in (False, True)}
+    details = []
+    for name in selected:
+        if name in ('release', 'reading'):
+            continue  # The family cover and the paired accent readings supply these sections.
+        script = media.DEFAULTS / 'proofs' / f'{name}.py'
+        table = {'script': script} if script.is_file() else brand['format'][name]
+        sheet, reason = media.compose(table, job, canvas, units, media.brand_colors(brand), name,
+                                      sheet_class=ScreenDetail)
+        if reason:
+            print(f'{name} skipped: {reason}')
+        elif sheet.faults:
+            raise SystemExit('Proof layout faults:\n  ' + '\n  '.join(sheet.faults))
+        else:
+            details.append(sheet)
 
-        results = []
-        for filename in (*PROOF_NAMES, *GRID_PROOFS):
-            screen = filename.startswith('full-')
-            grid = filename in GRID_PROOFS
-            rows = []
-            for i, page in enumerate(pages if screen else pages[:print_count]):
-                start, *content = screen_rows(page) if screen else page
-                rows.append(start)
-                if grid:
-                    guides = page_guides[i] if i < print_count else None
-                    rows.extend(grid_lines(guides, screen=screen))
-                rows.extend(content)
-            results.append(draw_proof(plotter, folder, filename, canvas, font, rows))
-        for result in results:
-            result.replace(PROOF.with_name(result.name))
+    folder = layout.root / 'output/proof/family'
+    folder.mkdir(parents=True, exist_ok=True)
+    with FileLock(str(folder / '.proofs.lock')), TemporaryDirectory(dir=folder) as temporary:
+        work = Path(temporary)
+        for filename, title in proofs.BOOKS:
+            screen, grid = filename.startswith('full-'), filename.endswith('-grid.pdf')
+            sheets = [reading[screen], *details] if screen else [reading[screen]]
+            if grid:
+                sheets = [with_grid(sheet, screen) for sheet in sheets]
+            output = work / filename
+            result = media.run_plotter(layout, sheets, output, plot_folder=work)
+            if result.returncode or not output.is_file():
+                raise SystemExit(f'DesignBot did not write the Blocksync {title}.\n{result.stdout[-1500:]}{result.stderr[-3000:]}')
+            print(f'family/{filename}  {sum(len(sheet.pages) for sheet in sheets)} pages', flush=True)
+        for filename, _ in proofs.BOOKS:
+            (work / filename).replace(folder / filename)
 
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('pages', nargs='*', help='Font.Garden detail formats to include')
-    args = parser.parse_args()
-    media.main(['--proof', *args.pages])
-    prepare_proofs(not args.pages or 'release' in args.pages)
+    build(project.load(), parser.parse_args().pages)

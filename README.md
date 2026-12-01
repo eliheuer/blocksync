@@ -31,7 +31,11 @@ make proofs
 
 The pinned Font.Garden tools build the variable font and 18 static proofs from the existing designspace. Blocksync uses the fontmake compiler with its original metadata step. The default fontc recipe produces only the variable font for this config. The family design and its inherited QA findings are in [CONTEXT.md](CONTEXT.md).
 
-Open `output/proof/index.html` after building the proofs. The index links to the Print Proof, the Full Proof, red-grid versions of both, and the two-axis browser specimen. CI updates the existing GitHub Pages branch after the checks pass on main. Release events attach the built fonts and reports to the tagged release.
+Open `output/index.html` for the proof and media index. It lists the standard and Blocksync PDF editions, the browser proofs, the print specimen, images, carousels and animations as they are rendered. The original `output/proof/index.html` address also works. To serve the files locally, run `python3 -m http.server 8770 --bind 127.0.0.1 --directory output` and open `http://127.0.0.1:8770/`.
+
+Use `make index` to refresh the page from existing outputs. Each render command also refreshes it. With a built font, `make media NO_BUILD=1 FORMAT=weight-axis CANVAS=portrait` renders one animation. Use `FORMAT=images` for the image collection, `make specimen NO_BUILD=1` for the print specimen and `make proofs NO_BUILD=1` for the standard and family proofs. `make site` builds the complete local site.
+
+CI updates the existing GitHub Pages branch after the checks pass on main. Release events attach the built fonts and reports to the tagged release.
 
 Use `make runebender` to open the designspace in the native Runebender checkout at `~/GH/repos/runebender`. Set `RUNEBENDER_REPO` for another checkout location. Use `make queue` for draft candidates and `make status` for the source grade inventory. The [agent workflow](AGENTS.md) covers assignments, protected donors and independent review. The [Font.Garden guide](https://font.garden/docs/start/) describes the shared workflow.
 

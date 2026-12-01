@@ -16,7 +16,7 @@ Run:
 make proof
 ```
 
-This builds the Font.Garden print PDF and the two-axis specimen in output/proof/. The older Google Fonts handoff uses `make proof-legacy` for its HTML bundle.
+Use `make index` to refresh the combined proof and media page from existing renders. Open `output/index.html` to review the standard and Blocksync Print and Full PDFs, their red-grid editions, the two-axis specimen, and the drawing review. The older Google Fonts handoff uses `make proof-legacy` for its HTML bundle.
 
 ## Review
 
