@@ -29,11 +29,12 @@ font-variation-settings:"wght" var(--wght),"wdth" var(--wdth)}}
 </style><h1>Blocksync</h1><main>{''.join(sections)}</main></html>""", encoding="utf-8")
 
 
-def collect_site(out, font):
+def collect_site(out):
     site = out.parent / "site"
     # Preserve the original site-root specimen and its relative font URL.
-    for name in ("widths.html", font.name):
-        shutil.copy2(out / name, site / name)
+    for path in [out / "widths.html", *out.glob("Blocksync*.ttf")]:
+        if path.is_file():
+            shutil.copy2(path, site / path.name)
     return site / "index.html"
 
 
@@ -42,14 +43,14 @@ def main():
     parser.add_argument("--site", action="store_true", help="collect the built proofs after fgtools site")
     args = parser.parse_args()
     family = project.load()
+    out = family.root / "output/proof"
+    if args.site:
+        print(collect_site(out))
+        return
     fonts = sorted((family.fonts / "variable").glob("*.ttf"))
     if len(fonts) != 1:
         raise SystemExit(f"Expected one Blocksync variable TTF in {family.fonts / 'variable'}, found {len(fonts)}.")
     font = fonts[0]
-    out = family.root / "output/proof"
-    if args.site:
-        print(collect_site(out, font))
-        return
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy2(font, out / font.name)
     write_widths(family, font, out)

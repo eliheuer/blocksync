@@ -27,3 +27,9 @@ assets = ["proof/Blocksync[wdth,wght].ttf"]
 [review.sections.links]
 "proof/widths.html" = "Width and weight specimen"
 "proof/design.html" = "Drawing review"
+
+[[review.sections]]
+title = "Quality Reports"
+assets = ["qa/all"]
+[review.sections.links]
+"qa/all/fontspector.md" = "Family QA Report"

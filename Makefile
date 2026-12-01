@@ -29,6 +29,8 @@ help:
 		'  make test           Check project structure and pinned Font.Garden QA' \
 		'  make check-repository  Check layout against the inherited archive baseline' \
 		'  make index          Refresh the proof and media index from existing renders' \
+		'  make media-generic / media-custom  Render shared or family layouts' \
+		'  make site / release-site  Package existing files or render the complete collection' \
 		'  make proofs         Build standard and Blocksync editions and their review index' \
 		'  make standard-proofs / family-proofs / browser-proofs  Rebuild one collection' \
 		'  make reports        Regenerate release/readiness reports' \
@@ -72,18 +74,18 @@ help:
 		'  make clean          Remove generated build outputs and venv'
 
 setup: $(VENV)/.fontgarden-tools
+	# fgtools commits can share a package version. Verify the installed Git pin.
+	@pin="$$(sed -n '/^fgtools @ /p' requirements.txt)"; \
+	if ! $(VENV_PYTHON) -m pip freeze | grep -Fxq "$$pin"; then \
+		$(VENV_PYTHON) -m pip install --no-deps --force-reinstall "$$pin" && \
+		$(VENV_PYTHON) -m pip freeze | grep -Fx "$$pin" && $(FGTOOLS) install-tools; \
+	fi
 
 venv: setup
 
 $(VENV)/.fontgarden-tools: requirements.txt requirements.in
 	test -x $(VENV_PYTHON) || $(SETUP_PYTHON) -m venv $(VENV)
 	$(VENV_PYTHON) -m pip install -r requirements.txt
-	# fgtools commits can share a package version. Verify the installed Git pin.
-	@pin="$$(sed -n '/^fgtools @ /p' requirements.txt)"; \
-	if ! $(VENV_PYTHON) -m pip freeze | grep -Fxq "$$pin"; then \
-		$(VENV_PYTHON) -m pip install --no-deps --force-reinstall "$$pin" && \
-		$(VENV_PYTHON) -m pip freeze | grep -Fx "$$pin"; \
-	fi
 	$(FGTOOLS) install-tools
 	touch $@
 
@@ -178,16 +180,27 @@ specimen: $(BUILD)
 	$(FGTOOLS) media --specimen $(PAGE)
 	$(FGTOOLS) index
 
-media: $(BUILD)
-	$(FGTOOLS) media $(FORMAT) $(if $(CANVAS),--canvas $(CANVAS),)
+media: $(BUILD) ## Render the marketing media, or select FORMAT and CANVAS
+media-generic: $(BUILD) ## Render the shared Font.Garden layouts
+media-custom: $(BUILD) ## Render the family-owned layouts
+media media-generic media-custom:
+	$(FGTOOLS) media $(if $(filter media-%,$@),--layouts $(patsubst media-%,%,$@)) $(FORMAT) $(if $(CANVAS),--canvas $(CANVAS),) $(if $(LATTICE),--lattice,)
 	$(FGTOOLS) index
 
 formats:
 	$(FGTOOLS) media --list
 
-site: proof specimen media
+site: index
 	$(FGTOOLS) site
 	$(VENV_PYTHON) sources/width_proof.py --site
+	@for dir in fontspector badges; do \
+		if test -d "out/$$dir"; then mkdir -p "output/site/$$dir"; cp -R "out/$$dir/." "output/site/$$dir/"; fi; \
+	done
+
+release-site: proofs specimen media
+	$(MAKE) site
+
+.PHONY: release-site media-generic media-custom
 
 .PHONY: namecheck-live proof-legacy test-google-fonts test-fontgarden status queue check-design check-changes render diff runebender runebender-mcp runebender-font-mcp runebender-cli proof-web specimen media formats site
 

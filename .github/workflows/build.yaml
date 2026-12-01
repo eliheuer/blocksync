@@ -2,6 +2,11 @@ name: Build and proof Blocksync
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Render and publish the full proof and media collection
+        type: boolean
+        default: false
   pull_request:
   push:
     branches: [main]
@@ -31,17 +36,31 @@ jobs:
             .venv/.crates2.json
             ~/.designbot/cache
           key: designbot-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
-      - name: Check DesignBot build dependencies
-        run: |
-          if ! pkg-config --exists fontconfig; then
-            sudo apt-get update
-            sudo apt-get install -y libfontconfig1-dev pkg-config
-          fi
+      - name: Install the rendering dependencies
+        run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev pkg-config ffmpeg
       - run: make setup SETUP_PYTHON=python
       - run: make build
       - run: make test NO_BUILD=1
-      - run: make proof NO_BUILD=1
       - run: make qa NO_BUILD=1
+      - name: Check the shared index and one portrait animation
+        if: ${{ !(github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish)) }}
+        run: |
+          make proofs NO_BUILD=1
+          make media NO_BUILD=1 FORMAT=002 CANVAS=portrait
+          make site
+          cd output/site
+          for asset in media/videos/002/blocksync_002_portrait.mp4 proof/family/full-proof.pdf proof/widths.html proof/design.html; do
+            test -s "$asset"
+            grep -Fq "$asset" index.html
+          done
+      - name: Render and package the full collection
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish)
+        run: make release-site NO_BUILD=1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish)
+        with:
+          name: blocksync-site
+          path: output/site/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -54,7 +73,7 @@ jobs:
             out/badges/
 
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish)
     needs: build
     concurrency: blocksync-pages
     runs-on: ubuntu-24.04
@@ -66,13 +85,9 @@ jobs:
         with:
           ref: gh-pages
           path: published
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          path: source
-          persist-credentials: false
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         with:
-          name: blocksync-fonts
+          name: blocksync-site
           path: bundle
       - name: Update the existing Pages branch
         run: |
@@ -81,11 +96,7 @@ jobs:
             echo "A later main revision superseded this proof."
             exit 0
           fi
-          cp -R bundle/output/proof/. published/proof/
-          cp -R bundle/output/qa published/
-          cp -R bundle/out/fontspector published/
-          cp -R bundle/out/badges/. published/badges/
-          cp source/scripts/index.html published/index.html
+          cp -R bundle/. published/
           cd published
           git add .
           if ! git diff --cached --quiet; then
