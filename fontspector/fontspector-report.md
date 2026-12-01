@@ -12,51 +12,6 @@ fontspector version: 1.9.0
 
 
 
-<details><summary>[1] fonts/variable</summary>
-<div>
-
-
-<details>
-    <summary>⚠️ <b>WARN</b> Check for codepoints not covered by METADATA subsets. (googlefonts/metadata/unreachable_subsetting)</summary>
-    <div>
-
-
-
-
-
-
-
-
-- ⚠️ **WARN** fonts/variable/Blocksync[wdth,wght].ttf: The following codepoints supported by the font are not covered by any subsets defined in the font's metadata file, and will never be served. You can solve this by either manually adding additional subset declarations to METADATA.pb, or by editing the glyphset definitions.
-
-* U+02D8 BREVE: try adding one of: yi, canadian-aboriginal
-* U+02D9 DOT ABOVE: try adding one of: yi, canadian-aboriginal
-* U+02DB OGONEK: try adding one of: canadian-aboriginal, yi
-* U+0302 COMBINING CIRCUMFLEX ACCENT: try adding one of: math, tifinagh, cherokee, coptic
-* U+0306 COMBINING BREVE: try adding one of: tifinagh, old-permic
-* U+0307 COMBINING DOT ABOVE: try adding one of: old-permic, todhri, syriac, tifinagh, canadian-aboriginal, hebrew, duployan, malayalam, math, tai-le, coptic
-* U+030A COMBINING RING ABOVE: try adding one of: duployan, syriac
-* U+030B COMBINING DOUBLE ACUTE ACCENT: try adding one of: cherokee, osage
-* U+030C COMBINING CARON: try adding one of: tai-le, cherokee
-* U+0312 COMBINING TURNED COMMA ABOVE: try adding math
-* U+0315 COMBINING COMMA ABOVE RIGHT: try adding math
-* U+0326 COMBINING COMMA BELOW: try adding math
-* U+0327 COMBINING CEDILLA: try adding math
-* U+0331 COMBINING MACRON BELOW: try adding one of: thai, cherokee, syriac, caucasian-albanian, sunuwar, tifinagh, gothic
-* U+25CC DOTTED CIRCLE: try adding one of: khojki, batak, khudawadi, new-tai-lue, symbols, myanmar, old-permic, tagalog, soyombo, miao, zanabazar-square, coptic, mandaic, takri, canadian-aboriginal, oriya, phags-pa, sinhala, lepcha, modi, meetei-mayek, sundanese, tai-le, bhaiksuki, balinese, tifinagh, sogdian, grantha, tai-tham, yi, gunjala-gondi, hanifi-rohingya, dogra, kayah-li, math, masaram-gondi, mende-kikakui, adlam, mahajani, bengali, siddham, ahom, bassa-vah, limbu, khmer, tai-viet, telugu, armenian, newa, gujarati, kaithi, music, nko, elbasan, buginese, buhid, pahawh-hmong, syriac, marchen, tagbanwa, brahmi, manichaean, thai, chakma, kharoshthi, osage, caucasian-albanian, lao, javanese, tirhuta, rejang, cham, duployan, kannada, wancho, psalter-pahlavi, tibetan, mongolian, syloti-nagri, hanunoo, devanagari, warang-citi, gurmukhi, saurashtra, malayalam, sharada, hebrew, thaana, tamil
-
-Or you can add the above codepoints to one of the subsets supported by the font: latin-ext, latin, vietnamese [code: unreachable-subsetting]
-  
-  
-
-</div>
-</details>
-
-
-</div>
-</details>
-
-
 <details><summary>[2] fonts/variable/Blocksync[wdth,wght].ttf</summary>
 <div>
 
@@ -107,44 +62,77 @@ Or you can add the above codepoints to one of the subsets supported by the font:
 
 - ⚠️ **WARN** The following glyphs have on-curve points which have potentially incorrect y coordinates:
 
-* - Ccedilla (U+00C7): X=387.5,Y=2.5 (should be at baseline 0?)
-* - G (U+0047): X=349,Y=-2.5 (should be at baseline 0?)
-* - Gbreve (U+011E): X=349,Y=-2.5 (should be at baseline 0?)
-* - uni0122 (U+0122): X=349,Y=-2.5 (should be at baseline 0?)
-* - Gdotaccent (U+0120): X=349,Y=-2.5 (should be at baseline 0?)
-* - S (U+0053): X=180,Y=2.5 (should be at baseline 0?)
-* - Sacute (U+015A): X=180,Y=2.5 (should be at baseline 0?)
-* - Scaron (U+0160): X=180,Y=2.5 (should be at baseline 0?)
-* - Scircumflex (U+015C): X=180,Y=2.5 (should be at baseline 0?)
-* - uni0218 (U+0218): X=180,Y=2.5 (should be at baseline 0?)
-* - ccedilla (U+00E7): X=387.5,Y=2.5 (should be at baseline 0?)
-* - g (U+0067): X=349,Y=-2.5 (should be at baseline 0?)
-* - gbreve (U+011F): X=349,Y=-2.5 (should be at baseline 0?)
-* - uni0123 (U+0123): X=349,Y=-2.5 (should be at baseline 0?)
-* - gdotaccent (U+0121): X=349,Y=-2.5 (should be at baseline 0?)
-* - s (U+0073): X=180,Y=2.5 (should be at baseline 0?)
-* - sacute (U+015B): X=180,Y=2.5 (should be at baseline 0?)
-* - scaron (U+0161): X=180,Y=2.5 (should be at baseline 0?)
-* - uni0219 (U+0219): X=180,Y=2.5 (should be at baseline 0?)
-* - section (U+00A7): X=801.5,Y=-1 (should be at baseline 0?)
-* - section (U+00A7): X=625.5,Y=-2 (should be at baseline 0?)
-* - Gcaron (U+01E6): X=349,Y=-2.5 (should be at baseline 0?)
-* - Gstroke (U+01E4): X=349,Y=-2.5 (should be at baseline 0?)
-* - gcaron (U+01E7): X=349,Y=-2.5 (should be at baseline 0?)
-* - gstroke (U+01E5): X=349,Y=-2.5 (should be at baseline 0?)
-* - scircumflex (U+015D): X=180,Y=2.5 (should be at baseline 0?)
-* - uni01F4 (U+01F4): X=349,Y=-2.5 (should be at baseline 0?)
-* - uni01F5 (U+01F5): X=349,Y=-2.5 (should be at baseline 0?)
-* - uni1E08 (U+1E08): X=387.5,Y=2.5 (should be at baseline 0?)
-* - uni1E09 (U+1E09): X=387.5,Y=2.5 (should be at baseline 0?)
-* - uni1E20 (U+1E20): X=349,Y=-2.5 (should be at baseline 0?)
-* - uni1E21 (U+1E21): X=349,Y=-2.5 (should be at baseline 0?)
-* - uni1E60 (U+1E60): X=180,Y=2.5 (should be at baseline 0?)
-* - uni1E61 (U+1E61): X=180,Y=2.5 (should be at baseline 0?)
-* - uni1E64 (U+1E64): X=180,Y=2.5 (should be at baseline 0?)
-* - uni1E65 (U+1E65): X=180,Y=2.5 (should be at baseline 0?)
-* - uni1E66 (U+1E66): X=180,Y=2.5 (should be at baseline 0?)
-* - uni1E67 (U+1E67): X=180,Y=2.5 (should be at baseline 0?) [code: found-misalignments]
+* - G (U+0047): X=352.5,Y=-2 (should be at baseline 0?)
+* - Gbreve (U+011E): X=352.5,Y=-2 (should be at baseline 0?)
+* - uni0122 (U+0122): X=352.5,Y=-2 (should be at baseline 0?)
+* - Gdotaccent (U+0120): X=352.5,Y=-2 (should be at baseline 0?)
+* - Q (U+0051): X=366.5,Y=1 (should be at baseline 0?)
+* - Uogonek (U+0172): X=412,Y=-1.5 (should be at baseline 0?)
+* - g (U+0067): X=352.5,Y=-2 (should be at baseline 0?)
+* - gbreve (U+011F): X=352.5,Y=-2 (should be at baseline 0?)
+* - uni0123 (U+0123): X=352.5,Y=-2 (should be at baseline 0?)
+* - gdotaccent (U+0121): X=352.5,Y=-2 (should be at baseline 0?)
+* - q (U+0071): X=366.5,Y=1 (should be at baseline 0?)
+* - uogonek (U+0173): X=412,Y=-1.5 (should be at baseline 0?)
+* - Gcaron (U+01E6): X=352.5,Y=-2 (should be at baseline 0?)
+* - Gstroke (U+01E4): X=352.5,Y=-2 (should be at baseline 0?)
+* - gcaron (U+01E7): X=352.5,Y=-2 (should be at baseline 0?)
+* - gstroke (U+01E5): X=352.5,Y=-2 (should be at baseline 0?)
+* - uni01F4 (U+01F4): X=352.5,Y=-2 (should be at baseline 0?)
+* - uni01F5 (U+01F5): X=352.5,Y=-2 (should be at baseline 0?)
+* - uni1E20 (U+1E20): X=352.5,Y=-2 (should be at baseline 0?)
+* - uni1E21 (U+1E21): X=352.5,Y=-2 (should be at baseline 0?)
+* - uni1EA8 (U+1EA8): X=332,Y=1067 (should be at ascender 1069?)
+* - uni1EA9 (U+1EA9): X=332,Y=1067 (should be at ascender 1069?)
+* - uni1EC2 (U+1EC2): X=253,Y=1067 (should be at ascender 1069?)
+* - uni1EC3 (U+1EC3): X=253,Y=1067 (should be at ascender 1069?)
+* - uni1ED4 (U+1ED4): X=335,Y=1067 (should be at ascender 1069?)
+* - uni1ED5 (U+1ED5): X=335,Y=1067 (should be at ascender 1069?) [code: found-misalignments]
+  
+  
+
+</div>
+</details>
+
+
+</div>
+</details>
+
+
+<details><summary>[1] fonts/variable</summary>
+<div>
+
+
+<details>
+    <summary>⚠️ <b>WARN</b> Check for codepoints not covered by METADATA subsets. (googlefonts/metadata/unreachable_subsetting)</summary>
+    <div>
+
+
+
+
+
+
+
+
+- ⚠️ **WARN** fonts/variable/Blocksync[wdth,wght].ttf: The following codepoints supported by the font are not covered by any subsets defined in the font's metadata file, and will never be served. You can solve this by either manually adding additional subset declarations to METADATA.pb, or by editing the glyphset definitions.
+
+* U+02D8 BREVE: try adding one of: yi, canadian-aboriginal
+* U+02D9 DOT ABOVE: try adding one of: canadian-aboriginal, yi
+* U+02DB OGONEK: try adding one of: canadian-aboriginal, yi
+* U+0302 COMBINING CIRCUMFLEX ACCENT: try adding one of: tifinagh, cherokee, coptic, math
+* U+0306 COMBINING BREVE: try adding one of: old-permic, tifinagh
+* U+0307 COMBINING DOT ABOVE: try adding one of: tai-le, old-permic, syriac, malayalam, duployan, canadian-aboriginal, math, coptic, hebrew, todhri, tifinagh
+* U+030A COMBINING RING ABOVE: try adding one of: syriac, duployan
+* U+030B COMBINING DOUBLE ACUTE ACCENT: try adding one of: osage, cherokee
+* U+030C COMBINING CARON: try adding one of: cherokee, tai-le
+* U+0312 COMBINING TURNED COMMA ABOVE: try adding math
+* U+0315 COMBINING COMMA ABOVE RIGHT: try adding math
+* U+0326 COMBINING COMMA BELOW: try adding math
+* U+0327 COMBINING CEDILLA: try adding math
+* U+0331 COMBINING MACRON BELOW: try adding one of: sunuwar, thai, caucasian-albanian, tifinagh, cherokee, syriac, gothic
+* U+25CC DOTTED CIRCLE: try adding one of: oriya, telugu, kharoshthi, hanunoo, mandaic, tai-viet, tirhuta, warang-citi, bassa-vah, tai-le, saurashtra, gujarati, javanese, music, mahajani, tagalog, kannada, brahmi, rejang, soyombo, math, thaana, grantha, tifinagh, zanabazar-square, pahawh-hmong, bengali, balinese, symbols, hebrew, phags-pa, duployan, thai, myanmar, coptic, new-tai-lue, limbu, mende-kikakui, modi, chakma, mongolian, osage, siddham, takri, sharada, tai-tham, marchen, cham, tibetan, devanagari, wancho, canadian-aboriginal, old-permic, buhid, gunjala-gondi, khmer, meetei-mayek, nko, sogdian, khojki, sundanese, miao, tamil, adlam, sinhala, caucasian-albanian, batak, syloti-nagri, hanifi-rohingya, kaithi, malayalam, tagbanwa, dogra, bhaiksuki, ahom, psalter-pahlavi, armenian, lao, khudawadi, masaram-gondi, yi, buginese, syriac, newa, lepcha, manichaean, kayah-li, gurmukhi, elbasan
+
+Or you can add the above codepoints to one of the subsets supported by the font: latin-ext, latin, vietnamese [code: unreachable-subsetting]
   
   
 

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../"><title>Blocksync proofs &amp; media</title><style>@font-face {font-family:ReviewFamily;src:url("proof/Blocksync%5Bwdth%2Cwght%5D.ttf");font-weight:1 1000;font-display:swap}
+:root {
+  color-scheme: light dark;
+  --space: clamp(1rem, 4vw, 3rem);
+  --half: calc(var(--space) / 2);
+  --quarter: calc(var(--space) / 4);
+}
+* { box-sizing: border-box }
+body { margin: 0; padding: var(--space); font: 1rem/1.5 system-ui, sans-serif }
+h1 { margin: 0 0 var(--space); font: 700 clamp(2.5rem, 7vw, 5rem)/1.05 ReviewFamily, sans-serif;
+     text-box: trim-both cap alphabetic }
+h2, h3, ul, li, p { margin: 0; padding: 0 }
+h2 { font-size: 1.25rem; line-height: 1.25 }
+h3 { font-size: 1rem; line-height: 1.35 }
+.collections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space) }
+.collections + .collections { margin-block-start: var(--space) }
+.collections > section { border-block-start: 2px solid; padding-block-start: var(--half); min-width: 0 }
+section > p { margin-block: var(--quarter) var(--half) }
+ul { list-style: none }
+li + li { margin-block-start: var(--quarter) }
+a { color: inherit; text-underline-offset: .17em }
+.media-format { margin-block-start: var(--half) }
+.media-format + .media-format { margin-block-start: var(--space) }
+.media-preview { display: block; margin-block: var(--quarter); max-width: 100%; width: 100%;
+                max-height: 14rem; object-fit: contain; object-position: left center }
+.media-variants { display: flex; flex-wrap: wrap; gap: var(--quarter) var(--half); align-items: baseline }
+.media-variants li { margin: 0 }
+details { margin-block-start: var(--quarter) }
+summary { cursor: pointer; width: fit-content }
+details a { display: inline-block; margin-inline-end: var(--quarter) }
+@media (min-width: 46.01rem) {
+  nav.collections > section { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0 }
+}
+@media (max-width: 46rem) { .collections { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 34rem) { .collections { grid-template-columns: minmax(0, 1fr) } }
+</style></head>
+<body><main><h1>Blocksync proofs &amp; media</h1><nav class="collections" aria-label="Proofs"><section><h2>Standard proofs</h2><p>Font.Garden editions for comparing families.</p><ul><li><a href="proof/print-proof.pdf">Print Proof</a></li><li><a href="proof/print-proof-grid.pdf">Print Proof with red grid</a></li><li><a href="proof/full-proof.pdf">Full Proof</a></li><li><a href="proof/full-proof-grid.pdf">Full Proof with red grid</a></li></ul></section><section><h2>Blocksync family proofs</h2><p>Reading pages for named weights and width extremes.</p><ul><li><a href="proof/family/print-proof.pdf">Print Proof</a></li><li><a href="proof/family/print-proof-grid.pdf">Print Proof with red grid</a></li><li><a href="proof/family/full-proof.pdf">Full Proof</a></li><li><a href="proof/family/full-proof-grid.pdf">Full Proof with red grid</a></li></ul></section><section><h2>Browser proofs</h2><p>Inspect both axes, letter shapes and overlapping pairs.</p><ul><li><a href="proof/widths.html">Width and weight specimen</a></li><li><a href="proof/design.html">Drawing review</a></li></ul></section></nav></main></body></html>
