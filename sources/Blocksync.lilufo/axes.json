@@ -1,0 +1,128 @@
+{
+  "axes": [
+    {
+      "default": 400,
+      "hidden": false,
+      "kind": "continuous",
+      "map": [[400, 100], [500, 130], [600, 160], [700, 180], [800, 200], [900, 220]],
+      "max": 900,
+      "min": 400,
+      "name": "Weight",
+      "tag": "wght"
+    },
+    {
+      "default": 100,
+      "hidden": false,
+      "kind": "continuous",
+      "map": [[75, 75], [100, 100], [125, 125]],
+      "max": 125,
+      "min": 75,
+      "name": "Width",
+      "tag": "wdth"
+    }
+  ],
+  "bookmarks": {
+    "condensed_black": {
+      "at": {"wdth": 75, "wght": 900},
+      "coverage": "full"
+    },
+    "condensed_bold": {
+      "at": {"wdth": 75, "wght": 700},
+      "coverage": "full"
+    },
+    "condensed_regular": {
+      "at": {"wdth": 75, "wght": 400},
+      "coverage": "full"
+    },
+    "expanded_black": {
+      "at": {"wdth": 125, "wght": 900},
+      "coverage": "full"
+    },
+    "expanded_bold": {
+      "at": {"wdth": 125, "wght": 700},
+      "coverage": "full"
+    },
+    "expanded_regular": {
+      "at": {"wdth": 125, "wght": 400},
+      "coverage": "full"
+    },
+    "regular": {
+      "at": {"wdth": 100, "wght": 400},
+      "coverage": "full"
+    }
+  },
+  "instances": [
+    {
+      "at": {"wdth": 100, "wght": 400},
+      "name": "Regular"
+    },
+    {
+      "at": {"wdth": 100, "wght": 500},
+      "name": "Medium"
+    },
+    {
+      "at": {"wdth": 100, "wght": 600},
+      "name": "SemiBold"
+    },
+    {
+      "at": {"wdth": 100, "wght": 700},
+      "name": "Bold"
+    },
+    {
+      "at": {"wdth": 100, "wght": 800},
+      "name": "ExtraBold"
+    },
+    {
+      "at": {"wdth": 100, "wght": 900},
+      "name": "Black"
+    },
+    {
+      "at": {"wdth": 75, "wght": 400},
+      "name": "Condensed Regular"
+    },
+    {
+      "at": {"wdth": 75, "wght": 500},
+      "name": "Condensed Medium"
+    },
+    {
+      "at": {"wdth": 75, "wght": 600},
+      "name": "Condensed SemiBold"
+    },
+    {
+      "at": {"wdth": 75, "wght": 700},
+      "name": "Condensed Bold"
+    },
+    {
+      "at": {"wdth": 75, "wght": 800},
+      "name": "Condensed ExtraBold"
+    },
+    {
+      "at": {"wdth": 75, "wght": 900},
+      "name": "Condensed Black"
+    },
+    {
+      "at": {"wdth": 125, "wght": 400},
+      "name": "Expanded Regular"
+    },
+    {
+      "at": {"wdth": 125, "wght": 500},
+      "name": "Expanded Medium"
+    },
+    {
+      "at": {"wdth": 125, "wght": 600},
+      "name": "Expanded SemiBold"
+    },
+    {
+      "at": {"wdth": 125, "wght": 700},
+      "name": "Expanded Bold"
+    },
+    {
+      "at": {"wdth": 125, "wght": 800},
+      "name": "Expanded ExtraBold"
+    },
+    {
+      "at": {"wdth": 125, "wght": 900},
+      "name": "Expanded Black"
+    }
+  ]
+}

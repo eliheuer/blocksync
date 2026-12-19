@@ -1,0 +1,36 @@
+{
+  "format_shard": "glyphs",
+  "glyphs": {
+    "nbspace": {
+      "export": true,
+      "mark_color": "#ff9933",
+      "origin": {"at": "@regular", "contours": [], "sha256": "c733dc13351eed68", "width": 154.5},
+      "production_name": "uni00A0",
+      "samples": [
+        {"at": "@condensed_regular", "id": "condensed_regular", "sha256": "a87134616f54c411", "width": 160},
+        {"at": "@condensed_bold", "id": "condensed_bold", "sha256": "1965ef84f41ae844", "width": 160},
+        {"at": "@condensed_black", "id": "condensed_black", "sha256": "ce2fb9e3a482db4a", "width": 160},
+        {"at": "@expanded_regular", "id": "expanded_regular", "sha256": "7fdc2a9f0b29d7b9", "width": 149},
+        {"at": "@expanded_bold", "id": "expanded_bold", "sha256": "d0630ad0f55d72e2", "width": 149},
+        {"at": "@expanded_black", "id": "expanded_black", "sha256": "865c17c9001c4e98", "width": 149}
+      ],
+      "status": "draft",
+      "unicodes": ["U+00A0"]
+    },
+    "space": {
+      "export": true,
+      "mark_color": "#ff9933",
+      "origin": {"at": "@regular", "contours": [], "sha256": "c733dc13351eed68", "width": 154.5},
+      "samples": [
+        {"at": "@condensed_regular", "id": "condensed_regular", "sha256": "a87134616f54c411", "width": 160},
+        {"at": "@condensed_bold", "id": "condensed_bold", "sha256": "1965ef84f41ae844", "width": 160},
+        {"at": "@condensed_black", "id": "condensed_black", "sha256": "ce2fb9e3a482db4a", "width": 160},
+        {"at": "@expanded_regular", "id": "expanded_regular", "sha256": "7fdc2a9f0b29d7b9", "width": 149},
+        {"at": "@expanded_bold", "id": "expanded_bold", "sha256": "d0630ad0f55d72e2", "width": 149},
+        {"at": "@expanded_black", "id": "expanded_black", "sha256": "865c17c9001c4e98", "width": 149}
+      ],
+      "status": "draft",
+      "unicodes": ["U+0020"]
+    }
+  }
+}

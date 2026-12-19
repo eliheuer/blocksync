@@ -1,0 +1,22 @@
+{
+  "ascender": 846,
+  "cap_height": 800,
+  "descender": -200,
+  "italic_angle": 0,
+  "name": "Regular",
+  "underline_position": -113,
+  "underline_thickness": 50,
+  "vertical_metrics": {
+    "hhea_ascender": 1069,
+    "hhea_descender": -424,
+    "hhea_line_gap": 0,
+    "locked": true,
+    "typo_ascender": 1069,
+    "typo_descender": -424,
+    "typo_line_gap": 0,
+    "use_typo_metrics": true,
+    "win_ascent": 1189,
+    "win_descent": 474
+  },
+  "x_height": 600
+}

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blocksync HOI — lilufo 5-Axis Variable &amp; HOI Showcase</title>
+  <style>
+    @font-face {
+      font-family: "Blocksync HOI";
+      src: url("../fonts/variable/Blocksync-HOI[GRAD,ROUN,SYNC,wdth,wght].ttf") format("truetype");
+      font-weight: 400 900;
+      font-stretch: 75% 125%;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0f1114;
+      --panel: #171a20;
+      --border: #2a2f3a;
+      --text: #eef1f6;
+      --muted: #98a2b3;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .slider-row {
+      margin-bottom: 16px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    button {
+      background: #222731;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .specimen-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      overflow: hidden;
+    }
+
+    .specimen-main {
+      font-family: "Blocksync HOI", sans-serif;
+      font-size: 112px;
+      line-height: 1.04;
+      letter-spacing: 0.01em;
+      outline: none;
+      word-break: break-word;
+    }
+
+    .specimen-sub {
+      font-family: "Blocksync HOI", sans-serif;
+      font-size: 46px;
+      line-height: 1.15;
+      color: #c5ccd8;
+      margin-top: 20px;
+      outline: none;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .duplex-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 28px;
+    }
+
+    .duplex-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .duplex-line {
+      font-family: "Blocksync HOI", sans-serif;
+      font-size: 52px;
+      line-height: 1.12;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .metrics { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card-big {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .card-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Blocksync HOI — 5-Axis Variable &amp; Higher-Order Interpolation Demo</h1>
+        <div class="sub">
+          Compiled from <code>sources/Blocksync-HOI.lilufo/</code> (12 JSON files, 2.7 MB) via <code>lilufo compile</code> + <code>fontc 2.0.1</code>
+        </div>
+      </div>
+      <div class="badge">629 glyphs · 5 axes · 20 HOI trajectories · 0 Python build hacks</div>
+    </header>
+
+    <div class="grid">
+      <aside class="panel">
+        <div class="slider-row">
+          <div class="slider-head">
+            <span><span class="tag">wght</span>Weight + HOI Lift</span>
+            <span class="val" id="v-wght">400</span>
+          </div>
+          <input id="s-wght" type="range" min="400" max="900" step="1" value="400" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <span><span class="tag">wdth</span>Width</span>
+            <span class="val" id="v-wdth">100</span>
+          </div>
+          <input id="s-wdth" type="range" min="75" max="125" step="0.5" value="100" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <span><span class="tag">ROUN</span>Corner Roundness</span>
+            <span class="val" id="v-ROUN">50</span>
+          </div>
+          <input id="s-ROUN" type="range" min="0" max="100" step="1" value="50" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <span><span class="tag">GRAD</span>Duplex Grade (0 Reflow)</span>
+            <span class="val" id="v-GRAD">0</span>
+          </div>
+          <input id="s-GRAD" type="range" min="-100" max="100" step="1" value="0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <span><span class="tag">SYNC</span>Circular-Arc &amp; Orbit HOI</span>
+            <span class="val" id="v-SYNC">0</span>
+          </div>
+          <input id="s-SYNC" type="range" min="0" max="100" step="0.5" value="0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>Specimen Size</span>
+            <span class="val" id="v-size">112px</span>
+          </div>
+          <input id="s-size" type="range" min="48" max="180" step="2" value="112" />
+        </div>
+
+        <div class="presets">
+          <button id="btn-anim" type="button">▶ Animate SYNC HOI</button>
+          <button type="button" data-preset="default">Default</button>
+          <button type="button" data-preset="sharp">Brutalist Sharp</button>
+          <button type="button" data-preset="pill">Soft Pill</button>
+          <button type="button" data-preset="grade">Heavy Grade</button>
+          <button type="button" data-preset="condblack">Condensed Black</button>
+          <button type="button" data-preset="expanded">Expanded Bold</button>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <section class="specimen-box">
+          <div id="main-text" class="specimen-main" contenteditable="true" spellcheck="false">BLOCKSYNC + * 08</div>
+          <div id="sub-text" class="specimen-sub" contenteditable="true" spellcheck="false">DIE GNU TYPOGRAFIE · ABDPOR 04689 + × *</div>
+          <div id="css-readout" class="hint"></div>
+        </section>
+
+        <section class="duplex-box">
+          <div class="duplex-label">Duplex Zero-Reflow Proof (`GRAD -100` vs `GRAD +100` — Sparse Counter Deltas Only)</div>
+          <div class="duplex-line" style="font-variation-settings: 'wght' 400, 'wdth' 100, 'ROUN' 50, 'GRAD' -100, 'SYNC' 0; color: #98a2b3;">
+            BROADBAND PROTOCOL 04689
+          </div>
+          <div class="duplex-line" style="font-variation-settings: 'wght' 400, 'wdth' 100, 'ROUN' 50, 'GRAD' 100, 'SYNC' 0; color: #f59e0b;">
+            BROADBAND PROTOCOL 04689
+          </div>
+        </section>
+
+        <section class="metrics">
+          <div class="card">
+            <div class="card-title">Legacy UFO 3 + DesignSpace (2 axes)</div>
+            <div class="card-big">4,837 files · 19.1 MB</div>
+            <div class="card-note">Required 72-line Python <code>build_interpolation.py</code> to synthesize missing width-100 Bold/Black masters.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Blocksync.lilufo (2 axes, GF parity)</div>
+            <div class="card-big">11 files · 2.3 MB</div>
+            <div class="card-note">630/630 glyphs 0-unit parity across all 9 locations · <code>fontspector</code> 0 FAIL via <code>gftools builder</code>.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Blocksync-HOI.lilufo (5 axes + HOI)</div>
+            <div class="card-big">12 files · 2.7 MB</div>
+            <div class="card-note">Added <code>ROUN</code>, <code>GRAD</code>, and curved <code>SYNC</code> + <code>wght</code> HOI with +0 extra files (+0.4 MB vs ~60 MB in UFO).</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const axes = ["wght", "wdth", "ROUN", "GRAD", "SYNC"];
+    const inputs = Object.fromEntries(axes.map(a => [a, document.getElementById("s-" + a)]));
+    const vals = Object.fromEntries(axes.map(a => [a, document.getElementById("v-" + a)]));
+    const sizeInput = document.getElementById("s-size");
+    const sizeVal = document.getElementById("v-size");
+    const mainText = document.getElementById("main-text");
+    const subText = document.getElementById("sub-text");
+    const readout = document.getElementById("css-readout");
+    const btnAnim = document.getElementById("btn-anim");
+
+    function update() {
+      const fvs = axes.map(a => {
+        const v = inputs[a].value;
+        vals[a].textContent = v;
+        return `'${a}' ${v}`;
+      }).join(", ");
+      mainText.style.fontVariationSettings = fvs;
+      subText.style.fontVariationSettings = fvs;
+      mainText.style.fontSize = sizeInput.value + "px";
+      sizeVal.textContent = sizeInput.value + "px";
+      readout.textContent = `font-variation-settings: ${fvs};`;
+    }
+
+    axes.forEach(a => inputs[a].addEventListener("input", update));
+    sizeInput.addEventListener("input", update);
+
+    const presets = {
+      default: { wght: 400, wdth: 100, ROUN: 50, GRAD: 0, SYNC: 0 },
+      sharp: { wght: 500, wdth: 100, ROUN: 0, GRAD: 0, SYNC: 0 },
+      pill: { wght: 500, wdth: 100, ROUN: 100, GRAD: 0, SYNC: 0 },
+      grade: { wght: 400, wdth: 100, ROUN: 50, GRAD: 100, SYNC: 0 },
+      condblack: { wght: 900, wdth: 75, ROUN: 35, GRAD: 0, SYNC: 0 },
+      expanded: { wght: 700, wdth: 125, ROUN: 65, GRAD: 0, SYNC: 0 },
+    };
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = presets[btn.dataset.preset];
+        Object.entries(p).forEach(([k, v]) => { inputs[k].value = v; });
+        update();
+      });
+    });
+
+    let raf = null;
+    let t0 = 0;
+    function tick(now) {
+      if (!t0) t0 = now;
+      const elapsed = (now - t0) / 1000;
+      const sync = (elapsed * 32) % 100;
+      inputs.SYNC.value = sync.toFixed(1);
+      update();
+      raf = requestAnimationFrame(tick);
+    }
+
+    btnAnim.addEventListener("click", () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = null;
+        btnAnim.classList.remove("active");
+        btnAnim.textContent = "▶ Animate SYNC HOI";
+      } else {
+        t0 = 0;
+        btnAnim.classList.add("active");
+        btnAnim.textContent = "⏸ Pause SYNC HOI";
+        raf = requestAnimationFrame(tick);
+      }
+    });
+
+    update();
+  </script>
+</body>
+</html>

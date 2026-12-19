@@ -1,0 +1,171 @@
+{
+  "axes": [
+    {
+      "default": 400,
+      "hidden": false,
+      "kind": "continuous",
+      "map": [[400, 100], [500, 130], [600, 160], [700, 180], [800, 200], [900, 220]],
+      "max": 900,
+      "min": 400,
+      "name": "Weight",
+      "tag": "wght"
+    },
+    {
+      "default": 100,
+      "hidden": false,
+      "kind": "continuous",
+      "map": [[75, 75], [100, 100], [125, 125]],
+      "max": 125,
+      "min": 75,
+      "name": "Width",
+      "tag": "wdth"
+    },
+    {
+      "default": 50,
+      "hidden": false,
+      "kind": "continuous",
+      "max": 100,
+      "min": 0,
+      "name": "Roundness",
+      "tag": "ROUN"
+    },
+    {
+      "default": 0,
+      "hidden": false,
+      "kind": "continuous",
+      "max": 100,
+      "min": -100,
+      "name": "Grade",
+      "tag": "GRAD"
+    },
+    {
+      "default": 0,
+      "hidden": false,
+      "kind": "continuous",
+      "max": 100,
+      "min": 0,
+      "name": "Sync HOI",
+      "tag": "SYNC"
+    }
+  ],
+  "bookmarks": {
+    "condensed_black": {
+      "at": {"wdth": 75, "wght": 900},
+      "coverage": "full"
+    },
+    "condensed_bold": {
+      "at": {"wdth": 75, "wght": 700},
+      "coverage": "full"
+    },
+    "condensed_regular": {
+      "at": {"wdth": 75, "wght": 400},
+      "coverage": "full"
+    },
+    "expanded_black": {
+      "at": {"wdth": 125, "wght": 900},
+      "coverage": "full"
+    },
+    "expanded_bold": {
+      "at": {"wdth": 125, "wght": 700},
+      "coverage": "full"
+    },
+    "expanded_regular": {
+      "at": {"wdth": 125, "wght": 400},
+      "coverage": "full"
+    },
+    "regular": {
+      "at": {"wdth": 100, "wght": 400},
+      "coverage": "full"
+    }
+  },
+  "instances": [
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 100, "wght": 400},
+      "name": "Regular"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 100, "wght": 500},
+      "name": "Medium"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 100, "wght": 600},
+      "name": "SemiBold"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 100, "wght": 700},
+      "name": "Bold"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 100, "wght": 800},
+      "name": "ExtraBold"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 100, "wght": 900},
+      "name": "Black"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 75, "wght": 400},
+      "name": "Condensed Regular"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 75, "wght": 500},
+      "name": "Condensed Medium"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 75, "wght": 600},
+      "name": "Condensed SemiBold"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 75, "wght": 700},
+      "name": "Condensed Bold"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 75, "wght": 800},
+      "name": "Condensed ExtraBold"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 75, "wght": 900},
+      "name": "Condensed Black"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 125, "wght": 400},
+      "name": "Expanded Regular"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 125, "wght": 500},
+      "name": "Expanded Medium"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 125, "wght": 600},
+      "name": "Expanded SemiBold"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 125, "wght": 700},
+      "name": "Expanded Bold"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 125, "wght": 800},
+      "name": "Expanded ExtraBold"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 0, "wdth": 125, "wght": 900},
+      "name": "Expanded Black"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 0, "SYNC": 0, "wdth": 100, "wght": 400},
+      "name": "Brutalist Sharp"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 100, "SYNC": 0, "wdth": 100, "wght": 400},
+      "name": "Soft Pill"
+    },
+    {
+      "at": {"GRAD": 100, "ROUN": 50, "SYNC": 0, "wdth": 100, "wght": 400},
+      "name": "Heavy Grade"
+    },
+    {
+      "at": {"GRAD": 0, "ROUN": 50, "SYNC": 50, "wdth": 100, "wght": 400},
+      "name": "Sync Mid-Arc"
+    }
+  ]
+}
