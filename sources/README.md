@@ -1,23 +1,12 @@
 # Sources
 
-Active Google Fonts build inputs:
+Active `lilufo` ([fontgarden/lilufo](https://github.com/fontgarden/lilufo)) sources:
 
-- `Blocksync.designspace`
-- `Blocksync-Regular.ufo`
-- `Blocksync-CondensedRegular.ufo`
-- `Blocksync-CondensedBold.ufo`
-- `Blocksync-CondensedBlack.ufo`
-- `Blocksync-ExpandedRegular.ufo`
-- `Blocksync-ExpandedBold.ufo`
-- `Blocksync-ExpandedBlack.ufo`
+- `Blocksync.lilufo/` — Active 2-axis (`wght`, `wdth`) Google Fonts release source (11 files, 2.3 MB, 629 glyphs).
+  `config.yaml` invokes `build_lilufo.py`, which lowers `Blocksync.lilufo/` (automatically synthesizing the normal-width Bold and Black variation supports) and hands off to `gftools builder`.
+- `Blocksync-HOI.lilufo/` — 5-axis (`wght`, `wdth`, `ROUN`, `GRAD`, `SYNC`) complex variable and Higher-Order Interpolation showcase (12 files, 2.7 MB, 629 glyphs), regenerated via `scripts/generate_hoi_showcase.py` and compiled directly with `lilufo compile` + `fontc`.
 
-Older Glyphs source snapshots live in `archive/` and are not part of the active
-Google Fonts build. `Blocksync-Regular.ufo` is the normal-width default source
-generated from the corner masters so the variable font defaults to Regular.
-Each active UFO has a minimal `features.fea` declaring `DFLT` and `latn` so
-generated mark positioning is active for Latin shaping. Some active UFOs still
-contain historical non-default layers from older Glyphs exports; the designspace
-does not reference those layers, so the Google Fonts build uses only each UFO's
-`public.default` layer. Keep the active build path in designspace/UFO form.
+Archived reference sources (not part of the active build):
 
-The release compiler computes two temporary normal-width supports, Bold and Black, from the original width extremes. The same recipe runs under make and Google Fonts Packager. The designspace above remains the seven-master editing source.
+- `archive/ufo-legacy/` — Previous 7-master UFO 3 + `Blocksync.designspace` tree (4,837 files, 19.1 MB), `build_interpolation.py`, and `instance_ufos/`.
+- `archive/*.glyphs` — Older Glyphs source snapshots.

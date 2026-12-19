@@ -16,7 +16,20 @@
 
 ## About
 
-A block-like variable font designed and engineered by Eli Heuer. In-development, not ready for use.
+A block-like variable font designed and engineered by Eli Heuer.
+In-development, not ready for use.
+
+## Source Format (`lilufo`)
+
+Blocksync uses **[lilufo](https://github.com/fontgarden/lilufo)** (*Language-Model & Interpolation-Optimized Little Unified Font Object*), an open, editor-agnostic JSON source format for OpenType variable fonts, Higher-Order Interpolation (HOI), and AI-assisted type engineering.
+
+- **`sources/Blocksync.lilufo/`** (11 files, 2.3 MB): Active 2-axis (`wght`, `wdth`) release source covering all 629 glyphs.
+  Replaces the archived 7-master UFO 3 / DesignSpace 5 tree (4,837 files, 19.1 MB) and eliminates the legacy `build_interpolation.py` midpoint workaround; builds cleanly through `gftools builder` (`sources/config.yaml` + `sources/build_lilufo.py`) or directly via `lilufo compile` + `fontc`.
+- **`sources/Blocksync-HOI.lilufo/`** (12 files, 2.7 MB): 5-axis complex variable and Higher-Order Interpolation showcase (`wght`, `wdth`, `ROUN`, `GRAD`, `SYNC`) built on the same 629 glyphs with sparse deltas and 20 HOI trajectories (rigid `circular_arc` rotation and closed-loop `cubic_bezier` counter orbits), lowering via `lilufo compile` + `fontc` into 85 OpenType variation masters.
+  Open [`documentation/lilufo-demo.html`](documentation/lilufo-demo.html) in a browser to scrub all 5 axes live, or view [`documentation/blocksync-hoi-proof.png`](documentation/blocksync-hoi-proof.png).
+- **`sources/archive/`**: Archived legacy `.glyphs` snapshots and the previous UFO 3 / DesignSpace 5 sources (`sources/archive/ufo-legacy/`) kept for reference.
+
+![Blocksync HOI 5-axis proof](documentation/blocksync-hoi-proof.png)
 
 ## Building
 
@@ -43,15 +56,22 @@ Use `make runebender` to open the designspace in the native Runebender checkout 
 
 ## Google Fonts Release Work
 
-The active release source path is designspace/UFO:
+The active release source path is `lilufo`, lowered into the standard `gftools builder` pipeline:
 
 * `sources/config.yaml`
-* `sources/Blocksync.designspace`
-* active UFOs listed in `sources/README.md`
+* `sources/build_lilufo.py`
+* `sources/Blocksync.lilufo/` (see `sources/README.md`)
 
-Historical `.glyphs` files live in `sources/archive/` and are not active build
-inputs. Agent-oriented release notes and reusable Google Fonts workflow guidance
-live in `AGENTS.md`, `GF_READINESS.md`, and `.agents/`.
+To compile directly to a variable `.ttf` with `lilufo` and `fontc`:
+
+```sh
+lilufo compile sources/Blocksync.lilufo -o fonts/variable/Blocksync\[wdth,wght\].ttf
+lilufo compile sources/Blocksync-HOI.lilufo -o fonts/variable/Blocksync-HOI\[GRAD,ROUN,SYNC,wdth,wght\].ttf
+```
+
+Historical `.glyphs` files live in `sources/archive/` and the archived UFO 3 / DesignSpace 5 masters live in `sources/archive/ufo-legacy/`.
+Neither archive is an active build input.
+Agent-oriented release notes and reusable Google Fonts workflow guidance live in `AGENTS.md`, `GF_READINESS.md`, and `.agents/`.
 
 Start future low-token Google Fonts release passes with:
 
